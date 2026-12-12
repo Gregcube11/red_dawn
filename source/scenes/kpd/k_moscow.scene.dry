@@ -1,0 +1,35 @@
+title: The Comintern
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: kpd_moscow_timer <= 0
+on-arrival: month_actions += 1; kpd_moscow_timer = 6
+card-image: img/international.jpg
+
+Our party is the largest section of the Comintern outside the Soviet Union. The Executive Committee in Moscow is watching every step we take, and expects loyalty.
+
+- @delegation: Send a delegation to the Comintern Executive.
+- @report: Submit a full written report on our activities.
+- @argue: Argue for our own tactical line.
+- @stalin: Cultivate ties with Stalin personally.
+
+@delegation
+on-arrival: comintern += 6; resources += 1; right_kpd_strength -= 1
+
+Our delegates meet with the leadership and come back with money and instructions.
+
+@report
+on-arrival: comintern += 3
+
+Moscow appreciates the details, and seems satisfied.
+
+@argue
+on-arrival: comintern -= 6; mittel_strength += 3; right_kpd_strength += 2; ultraleft_dissent += 3
+
+We argue that German conditions require different tactics. Moscow is not pleased with our independence.
+
+@stalin
+view-if: year >= 1925
+on-arrival: comintern += 4; ultraleft_strength += 2; left_kpd_strength += 3; right_kpd_dissent += 4
+
+The Soviet leadership is delighted with our enthusiasm, and the party's right wing feels increasingly isolated.

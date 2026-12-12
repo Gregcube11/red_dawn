@@ -1,0 +1,33 @@
+title: The Sixth Congress and the Third Period
+subtitle: Moscow's new line
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 54
+max-visits: 1
+on-arrival: third_period_seen = 1
+face-image: img/international.jpg
+
+= The Third Period
+
+At the Sixth World Congress of the Comintern, Stalin's allies have declared that the "Second Period" of capitalist stabilization is over. A "Third Period" has begun, and it will be one of capitalist crisis, revolutionary upheaval, and sharpened class struggle. In this period, they say, the Social Democrats have become "social fascists": the left wing of the bourgeoisie, and the main social support of the capitalist order.
+
+The line has not been applied in Germany yet. Thälmann's leadership must decide how to implement it.
+
+- @follow: Adopt the line in full: the SPD is the main enemy.
+- @compromise: Adopt the line formally, but continue united-front work from below.
+- @resist: Argue that the line is wrong for Germany.
+
+@follow
+on-arrival: social_fascism = 1; comintern += 12; united_front -= 12; spd_relation -= 12; ultraleft_strength += 6; right_kpd_strength -= 6; right_kpd_dissent += 8; unemployed_kpd += 2; workers_spd -= 1
+
+The party adopts "social fascism" and class-against-class. Moscow is delighted. Social Democratic workers, who were still talking with us a year ago, now hear themselves described as fascists.
+
+@compromise
+on-arrival: social_fascism = 1; comintern += 4; united_front -= 4; spd_relation -= 5; mittel_strength += 4
+
+Our resolutions use the words of the new line, but in the factories we continue to work with Social Democrats when we can. Moscow notices the gap, but tolerates it for now.
+
+@resist
+on-arrival: social_fascism = 0; comintern -= 20; right_kpd_strength += 6; mittel_strength += 6; ultraleft_dissent += 8; united_front += 3; spd_relation += 2
+
+A few brave voices in the party argue that the new line is a catastrophe for German conditions. Moscow responds with sharp pressure, and our standing there collapses.

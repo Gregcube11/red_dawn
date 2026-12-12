@@ -1,0 +1,32 @@
+title: Antifaschistische Aktion
+subtitle: The movement begins
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 100
+max-visits: 1
+face-image: img/redfront.jpg
+
+= Antifaschistische Aktion, May 1932
+
+The Nazis have won state elections in Prussia, Bavaria, Württemberg and Hamburg. The streets are filling with political violence. The party has decided to launch a new organization, Antifaschistische Aktion, with a logo of two red flags.
+
+The question is what it will be. A mass organization, open to anyone prepared to fight fascism, or the party under another name?
+
+- @mass: Make it a genuine mass movement, open to all anti-fascists.
+- @party: Keep it under party control.
+- @militant: Make it a militant defense organization.
+
+@mass
+on-arrival: united_front += 10; resistance += 5; spd_relation += 3; comintern -= 3; workers_nsdap -= 1
+
+Antifaschistische Aktion draws Social Democrats, unionists and non-party workers in many cities, though the Social Democratic leaders forbid their members from taking part.
+
+@party
+on-arrival: united_front += 2; resistance += 2; comintern += 3; workers_kpd += 1
+
+Antifaschistische Aktion is mostly party members, and it holds large rallies, though few outsiders join.
+
+@militant
+on-arrival: resistance += 4; rfb_strength += 40; repression += 8; revolutionary_mood += 4; strife += 2
+
+The new groups prepare to defend workers' districts against the SA. Street fights intensify.

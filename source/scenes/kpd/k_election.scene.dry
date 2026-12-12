@@ -1,0 +1,137 @@
+title: Reichstag Elections
+new-page: true
+tags: kpd_event
+priority: -1
+view-if: (year = next_election_year and month >= next_election_month) or (year > next_election_year)
+on-departure: month_actions += 1
+set-jump: kpd_post_election
+face-image: img/Rothe_Wahlen_1903.jpg
+
+# Low priority: the election is only seen after the other events of the month are resolved.
+
+= Reichstag Elections, [+ month : month +] [+ year +]
+
+The Reichstag elections are upon us. Every worker's vote is a weapon against the bourgeois parties, but how should we spend our limited resources and energy?
+
+[? if social_fascism = 1 : The Comintern line is clear: the Social Democrats are "social fascists", and our main enemy among the workers' parties. ?]
+
+- @camp_class: Class against class. Hammer the capitalists and the SPD leaders alike.
+- @camp_front: Appeal to the Social Democratic workers over their leaders' heads.
+- @camp_unemployed: Concentrate on the unemployed and the factory cells.
+- @camp_tribune: Use the campaign as a tribune against fascism and reaction.
+
+@camp_class
+on-arrival: workers_kpd += 3; unemployed_kpd += 2; workers_spd -= 2; spd_relation -= 4; united_front -= 2; comintern += 2
+go-to: election_algorithm
+
+We run a militant campaign of "class against class". Our posters name the capitalists, the generals and the Social Democratic ministers as one front. Moscow is pleased; the SPD leadership is furious.
+
+@camp_front
+on-arrival: workers_kpd += 2; workers_spd -= 1; united_front += 4; spd_relation += 2; new_middle_kpd += 1
+go-to: election_algorithm
+
+We address the Social Democratic workers directly: our demands are their demands, and the real division is not between red and red, but between labour and capital. Many are listening, although some in the party see this as a concession to reformism.
+
+@camp_unemployed
+on-arrival: unemployed_kpd += 4; workers_kpd += 1; cells += 2; resources -= 1
+go-to: election_algorithm
+
+We pour our energy into the labour exchanges, the soup kitchens and the factory gates. Our committees speak to those who have nothing to lose.
+
+@camp_tribune
+on-arrival: new_middle_kpd += 2; old_middle_nsdap -= 1; workers_nsdap -= 1; repression += 4; workers_kpd += 1
+go-to: election_algorithm
+
+Our campaign turns on the danger of reaction. The speeches are sharp and the press attacks us, but the message reaches beyond our own base.
+
+@kpd_post_election
+on-arrival: {!
+// remember old results and record new ones
+for (var party of Q.parties) {
+    Q['old_' + party + '_r'] = Q[party + '_r'];
+    Q[party + '_r'] = Q[party + '_votes'];
+    if (Q.use_decimals) {
+        Q[party + '_r_disp'] = Q[party + '_r'].toFixed(1);
+    } else {
+        Q[party + '_r_disp'] = Q[party + '_r'];
+    }
+}
+Q.just_elected = Q.election_index;
+Q.n_elections += 1;
+var ELECTIONS = [[1924,5],[1924,12],[1928,5],[1930,9],[1932,7],[1932,11]];
+Q.election_index += 1;
+if (Q.election_index < ELECTIONS.length) {
+    Q.next_election_year = ELECTIONS[Q.election_index][0];
+    Q.next_election_month = ELECTIONS[Q.election_index][1];
+} else {
+    Q.next_election_year = 9999;
+    Q.next_election_month = 1;
+}
+// consequences for the party
+Q.resources += Math.round(Q.kpd_r / 8);
+Q.revolutionary_mood += Math.round(Q.nsdap_r / 10);
+if (Q.kpd_r > Q.old_kpd_r) { Q.comintern += 4; } else { Q.comintern -= 3; }
+if (Q.kpd_r < 8) { Q.comintern -= 4; }
+Q.nsdap_rising = (Q.nsdap_r > Q.old_nsdap_r + 5) ? 1 : 0;
+for (var party of Q.parties) {
+    var d = Q[party + '_r'] - Q['old_' + party + '_r'];
+    Q['str_change_' + party] = (d > 0 ? '+' : '') + d;
+}
+var election_result = {'date': new Date(Q.year, Q.month - 1)};
+for (var party of Q.parties) { election_result[party] = Q[party + '_r']; }
+Q.election_records.push(election_result);
+!}
+on-display: {!
+var seat = function(v) { return Math.max(0, Math.round(v*5)); };
+var data = [
+    {"id": "kpd", "legend": "KPD", "name": "KPD", "seats": seat(Q.kpd_r)},
+    {"id": "spd", "legend": "SPD", "name": "SPD", "seats": seat(Q.spd_r)},
+    {"id": "ddp", "legend": "DDP", "name": "DDP", "seats": seat(Q.ddp_r)},
+    {"id": "z", "legend": "Center/BVP", "name": "Center/BVP", "seats": seat(Q.z_r)},
+    {"id": "dvp", "legend": "DVP", "name": "DVP", "seats": seat(Q.dvp_r)},
+    {"id": "other", "legend": "Other", "name": "Other", "seats": seat(Q.other_r)},
+    {"id": "dnvp", "legend": "DNVP", "name": "DNVP", "seats": seat(Q.dnvp_r)},
+    {"id": "nsdap", "legend": "NSDAP", "name": "NSDAP", "seats": seat(Q.nsdap_r)}
+];
+if (typeof window !== 'undefined' && typeof d3 !== 'undefined' && document.getElementById('reichstag')) {
+    var width = 500;
+    var height = 500;
+    var screenWidth = document.getElementById('content').offsetWidth;
+    if (screenWidth < width - 50) {
+        width = screenWidth - 50;
+        height = width;
+        document.getElementById("reichstag").style.height = screenWidth/2 + "px";
+    }
+    var parliament = d3.parliament();
+    parliament.width(width).height(height).innerRadiusCoef(0.4);
+    parliament.enter.fromCenter(true).smallToBig(true);
+    parliament.exit.toCenter(false).bigToSmall(true);
+    d3.select("#reichstag").datum(data).call(parliament);
+}
+!}
+
+= The results
+
+The votes have been counted.
+
+{!<svg id="reichstag" style="width: 500px; height: 250px;"> </svg>!}
+
+{!<table>!}
+{!<tr><td>Party</td><td>Vote share</td><td>% Change</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#8B0000; outline: 2px; outline-style: solid;'> </div> !} **KPD:** {!</td><td>!} **[+ kpd_r +]%** {!</td><td>!} **[+ str_change_kpd +]** {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#E3000F'> </div> !} SPD: {!</td><td>!} [+ spd_r +]% {!</td><td>!} [+ str_change_spd +] {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#DCCA4A'> </div> !} DDP: {!</td><td>!} [+ ddp_r +]% {!</td><td>!} [+ str_change_ddp +] {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#000'> </div> !} Center/BVP: {!</td><td>!} [+ z_r +]% {!</td><td>!} [+ str_change_z +] {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#D5AC27'> </div> !} DVP: {!</td><td>!} [+ dvp_r +]% {!</td><td>!} [+ str_change_dvp +] {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#a0a0a0'> </div> !} Others: {!</td><td>!} [+ other_r +]% {!</td><td>!} [+ str_change_other +] {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#3f7bc1'> </div> !} DNVP: {!</td><td>!} [+ dnvp_r +]% {!</td><td>!} [+ str_change_dnvp +] {!</td></tr>!}
+{!<tr><td><div class="box" style='background-color:#954B00'> </div> !} NSDAP/völkisch: {!</td><td>!} [+ nsdap_r +]% {!</td><td>!} [+ str_change_nsdap +] {!</td></tr>!}
+{!</table>!}
+
+[? if kpd_r > old_kpd_r : We have gained since the last election, up from [+ old_kpd_r +]%. ?][? if kpd_r < old_kpd_r : We have lost ground since the last election, down from [+ old_kpd_r +]%. ?][? if kpd_r = old_kpd_r : Our share is unchanged from the last election. ?]
+
+[? if just_elected = 0 : The party was banned only months ago and our leaders were in hiding or in prison. That we stand in the Reichstag at all is a victory of sorts, and the Right-Left conflict inside the party will now come to a head at the Frankfurt congress. ?][? if just_elected = 1 : The second election within a year follows the stabilization of the currency and the acceptance of the Dawes Plan. The Social Democrats are the party of the stabilization; many workers have given up on revolution. ?][? if just_elected = 2 : The "good years" are ending, but the stabilization has held and the SPD leads the polls. The Comintern is turning left, and will soon expect us to follow. ?][? if just_elected = 3 : The Depression has transformed German politics. The National Socialists are no longer a fringe party. ?][? if just_elected = 4 : This is the most dangerous election yet. The National Socialists are the largest party in the Reichstag. ?][? if just_elected = 5 : A second election in four months, with the Nazi vote stalled for the first time. Nothing has been resolved. ?]
+
+[? if nsdap_r >= 25 : The Nazi vote has grown beyond what anyone in our party predicted. Every month of delay now makes the task of stopping them harder. ?]
+
+[? if election_index < 6 : The next elections are expected in [+ next_election_month : month +] [+ next_election_year +]. ?]

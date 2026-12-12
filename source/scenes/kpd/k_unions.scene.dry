@@ -1,0 +1,31 @@
+title: Trade Union Work
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: kpd_unions_timer <= 0
+on-arrival: month_actions += 1; kpd_unions_timer = 5
+card-image: img/union_2.jpg
+
+Most organized German workers belong to the free trade unions, which are led by Social Democrats. Winning influence there is both essential and dangerous.
+
+[? if social_fascism = 1 : The new line calls for building our own red unions, the RGO, rather than working in the reformist ones. ?]
+
+- @inside: Work patiently inside the ADGB unions.
+- @rgo: Build the Red Trade Union Opposition (RGO) as a separate organization.
+- @strike_unions: Push the unions toward militant action.
+
+@inside
+on-arrival: union_influence += 5; workers_kpd += 1; workers_spd -= 1; spd_relation -= 1; comintern -= 1 if social_fascism = 1
+
+Our members take up union posts and speak at meetings. Progress is slow but real, although the leadership starts expelling us.
+
+@rgo
+view-if: year >= 1928
+on-arrival: unemployed_kpd += 2; workers_kpd += 2; union_influence -= 2; united_front -= 4; spd_relation -= 4; comintern += 5; repression += 2
+
+We found red unions. We hold the unemployed and the most radical, but we leave the big unions to the Social Democrats.
+
+@strike_unions
+on-arrival: revolutionary_mood += 3; workers_kpd += 2; union_influence += 2; repression += 3
+
+At union meetings our delegates push for strikes. Some rank-and-file support us, and the leadership denounces us.

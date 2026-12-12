@@ -1,0 +1,28 @@
+title: Factory Cells
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: kpd_cells_timer <= 0
+on-arrival: month_actions += 1; kpd_cells_timer = 5
+card-image: img/arbeiterbew.jpg
+
+Since the Bolshevization of the party, the factory cell has replaced the neighborhood branch as the basic unit. The cells reach workers where they spend their days, but they are also easy targets for blacklists and dismissals.
+
+- @expand: Expand the factory cells into new plants.
+- @defend: Protect the cells from employers and informers.
+- @shop: Win shop-steward elections.
+
+@expand
+on-arrival: cells += 6; workers_kpd += 2*(1-dissent); repression += 2; comintern += 2
+
+New cells appear in factories along the Ruhr and in Berlin's metal shops.
+
+@defend
+on-arrival: cells += 2; repression -= 4
+
+We build networks to warn members of dismissals, and Red Aid prepares legal help.
+
+@shop
+on-arrival: union_influence += 4; workers_kpd += 1; workers_spd -= 1; spd_relation -= 2
+
+Our candidates win seats on several works councils, to the dismay of the union leadership.

@@ -75,22 +75,15 @@ if (Q.unemployed <= 1) {
     Q.unemployed = 1;
 }
 
-// re-calculate dissent.
-var total_strength = Q.left_strength + Q.center_strength + Q.labor_strength + Q.reformist_strength + Q.neorevisionist_strength;
-
-// normalize strength for the different factions
-Q.left_strength = 100*Q.left_strength/total_strength;
-Q.center_strength = 100*Q.center_strength/total_strength;
-Q.labor_strength = 100*Q.labor_strength/total_strength;
-Q.reformist_strength = 100*Q.reformist_strength/total_strength;
-Q.neorevisionist_strength = 100*Q.neorevisionist_strength/total_strength;
-
-var total_dissent = Q.left_strength*Q.left_dissent + Q.center_strength*Q.center_dissent + Q.labor_strength*Q.labor_dissent + Q.reformist_strength*Q.reformist_dissent + Q.neorevisionist_strength*Q.neorevisionist_dissent;
-
-
-Q.dissent = 0.01*total_dissent/total_strength;
+// re-calculate dissent (KPD factions).
+var total_strength = 0;
+for (var f of Q.factions) { total_strength += Q[f+'_strength']; }
+if (total_strength <= 0) { total_strength = 1; }
+for (var f of Q.factions) { Q[f+'_strength'] = 100*Q[f+'_strength']/total_strength; }
+var total_dissent = 0;
+for (var f of Q.factions) { total_dissent += Q[f+'_strength']*Q[f+'_dissent']; }
+Q.dissent = 0.01*total_dissent/100;
 Q.dissent_percent = Q.dissent*100;
-console.log('new dissent: ' + Q.dissent);
 
 if (Q.dissent < 0) {
     Q.dissent = 0;
@@ -125,6 +118,88 @@ if (Q.month_actions >= 1) {
     Q.economic_records.push({'date': new Date(Q.year, Q.month - 1),
                              'inflation': Q.inflation,
                              'unemployment': Q.unemployed});
+    if (Q.player_party == 'KPD') {
+        // ===== Red Dawn: KPD monthly engine =====
+        var idx = (Q.year - 1924)*12 + (Q.month - 1);
+        var KF = [{"m":4,"U":7,"sup":{"workers":{"spd":55,"kpd":22,"z":5,"ddp":1,"dvp":2,"dnvp":20,"nsdap":1,"other":14},"old_middle":{"spd":0,"kpd":1,"z":7,"ddp":11,"dvp":21,"dnvp":24,"nsdap":17,"other":9},"new_middle":{"spd":1,"kpd":4,"z":13,"ddp":24,"dvp":20,"dnvp":11,"nsdap":10,"other":13},"rural":{"spd":5,"kpd":3,"z":5,"ddp":2,"dvp":13,"dnvp":48,"nsdap":9,"other":10},"unemployed":{"spd":25,"kpd":55,"z":3,"ddp":2,"dvp":3,"dnvp":5,"nsdap":14,"other":9},"catholics":{"spd":10,"kpd":11,"z":50,"ddp":5,"dvp":7,"dnvp":2,"nsdap":4,"other":3}}},{"m":11,"U":7,"sup":{"workers":{"spd":57,"kpd":16,"z":3,"ddp":1,"dvp":0,"dnvp":20,"nsdap":0,"other":11},"old_middle":{"spd":4,"kpd":1,"z":5,"ddp":12,"dvp":24,"dnvp":25,"nsdap":12,"other":8},"new_middle":{"spd":3,"kpd":0,"z":10,"ddp":24,"dvp":23,"dnvp":13,"nsdap":2,"other":14},"rural":{"spd":15,"kpd":0,"z":5,"ddp":3,"dvp":13,"dnvp":48,"nsdap":5,"other":8},"unemployed":{"spd":26,"kpd":50,"z":3,"ddp":2,"dvp":6,"dnvp":5,"nsdap":14,"other":10},"catholics":{"spd":11,"kpd":6,"z":52,"ddp":5,"dvp":8,"dnvp":2,"nsdap":0,"other":0}}},{"m":52,"U":8.6,"sup":{"workers":{"spd":62,"kpd":19,"z":0,"ddp":0,"dvp":0,"dnvp":13,"nsdap":0,"other":9},"old_middle":{"spd":9,"kpd":3,"z":5,"ddp":11,"dvp":21,"dnvp":14,"nsdap":7,"other":11},"new_middle":{"spd":3,"kpd":0,"z":6,"ddp":20,"dvp":18,"dnvp":4,"nsdap":4,"other":20},"rural":{"spd":13,"kpd":2,"z":5,"ddp":1,"dvp":13,"dnvp":39,"nsdap":2,"other":21},"unemployed":{"spd":19,"kpd":45,"z":2,"ddp":3,"dvp":3,"dnvp":4,"nsdap":16,"other":9},"catholics":{"spd":16,"kpd":3,"z":47,"ddp":2,"dvp":4,"dnvp":0,"nsdap":0,"other":9}}},{"m":80,"U":15,"sup":{"workers":{"spd":67,"kpd":21,"z":4,"ddp":1,"dvp":0,"dnvp":9,"nsdap":13,"other":14},"old_middle":{"spd":7,"kpd":4,"z":3,"ddp":7,"dvp":12,"dnvp":2,"nsdap":22,"other":8},"new_middle":{"spd":3,"kpd":0,"z":4,"ddp":12,"dvp":7,"dnvp":0,"nsdap":23,"other":18},"rural":{"spd":11,"kpd":8,"z":12,"ddp":3,"dvp":10,"dnvp":30,"nsdap":18,"other":24},"unemployed":{"spd":12,"kpd":40,"z":0,"ddp":0,"dvp":1,"dnvp":0,"nsdap":24,"other":5},"catholics":{"spd":19,"kpd":5,"z":45,"ddp":1,"dvp":0,"dnvp":0,"nsdap":10,"other":10}}},{"m":102,"U":30,"sup":{"workers":{"spd":63,"kpd":18,"z":0,"ddp":0,"dvp":0,"dnvp":1,"nsdap":22,"other":0},"old_middle":{"spd":0,"kpd":2,"z":0,"ddp":0,"dvp":5,"dnvp":0,"nsdap":29,"other":0},"new_middle":{"spd":3,"kpd":1,"z":5,"ddp":5,"dvp":0,"dnvp":0,"nsdap":31,"other":7},"rural":{"spd":18,"kpd":4,"z":12,"ddp":0,"dvp":0,"dnvp":32,"nsdap":29,"other":7},"unemployed":{"spd":15,"kpd":36,"z":0,"ddp":0,"dvp":0,"dnvp":0,"nsdap":30,"other":0},"catholics":{"spd":9,"kpd":0,"z":44,"ddp":0,"dvp":0,"dnvp":0,"nsdap":21,"other":0}}},{"m":106,"U":30,"sup":{"workers":{"spd":59,"kpd":16,"z":1,"ddp":0,"dvp":0,"dnvp":3,"nsdap":23,"other":10},"old_middle":{"spd":8,"kpd":2,"z":4,"ddp":0,"dvp":7,"dnvp":6,"nsdap":27,"other":2},"new_middle":{"spd":9,"kpd":0,"z":7,"ddp":5,"dvp":4,"dnvp":0,"nsdap":31,"other":5},"rural":{"spd":15,"kpd":5,"z":7,"ddp":1,"dvp":0,"dnvp":33,"nsdap":25,"other":3},"unemployed":{"spd":7,"kpd":39,"z":1,"ddp":0,"dvp":0,"dnvp":0,"nsdap":33,"other":0},"catholics":{"spd":12,"kpd":9,"z":44,"ddp":0,"dvp":0,"dnvp":0,"nsdap":21,"other":0}}}];
+        // 0. dampen this month's player-driven changes (keeps the game hard: history pushes back)
+        var DAMP = 0.35;
+        for (var c of Q.classes) {
+            for (var party of Q.parties) {
+                var key = c + '_' + party;
+                if (Q['snap_' + key] === undefined) { Q['snap_' + key] = Q[key]; }
+                Q[key] = Q['snap_' + key] + (Q[key] - Q['snap_' + key]) * DAMP;
+            }
+        }
+        // 1. historical baseline drift of class support (player actions are additive offsets on top)
+        var ka = null, kb = null;
+        for (var ki = 0; ki < KF.length - 1; ki++) {
+            if (idx > KF[ki].m && idx <= KF[ki+1].m) { ka = KF[ki]; kb = KF[ki+1]; break; }
+        }
+        if (ka) {
+            var span = kb.m - ka.m;
+            for (var c of Q.classes) {
+                for (var party of Q.parties) {
+                    var step = (kb.sup[c][party] - ka.sup[c][party])/span;
+                    if (party == 'nsdap' && step > 0) {
+                        // organized anti-fascist unity and resistance slow the Nazi advance
+                        var nazi_factor = 1 - Math.min(0.55, 0.003*Q.united_front + 0.02*Q.resistance);
+                        step = step*nazi_factor;
+                    }
+                    Q[c+'_'+party] += step;
+                }
+            }
+            var frac = (idx - ka.m)/span;
+            Q.unemployed = ka.U + (kb.U - ka.U)*frac;
+            Q.workers = 54.6 - Q.unemployed;
+        }
+        for (var c of Q.classes) {
+            for (var party of Q.parties) { Q['snap_' + c + '_' + party] = Q[c + '_' + party]; }
+        }
+        // 2. rough macro-economy (approximate historical path)
+        if (idx < 24) { Q.inflation = 1.5; Q.economic_growth = 3; }
+        else if (idx < 72) { Q.inflation = 1.0; Q.economic_growth = 3; }
+        else if (idx < 84) { Q.inflation = -1; Q.economic_growth = -2; }
+        else if (idx < 108) { Q.inflation = -4; Q.economic_growth = -7; }
+        else { Q.inflation = 0; Q.economic_growth = 2; }
+        // 3. scripted government schedule (the bourgeois parties govern; we do not)
+        var SCHED = [
+            [1924,6,'Marx','Z',1,1,1,0,0],
+            [1925,1,'Luther','I',1,0,1,1,0],
+            [1926,1,'Luther','I',1,1,1,0,0],
+            [1926,5,'Marx','Z',1,1,1,0,0],
+            [1927,1,'Marx','Z',1,0,1,1,0],
+            [1928,6,'Müller','SPD',1,1,1,0,1],
+            [1930,3,'Brüning','Z',1,0,1,0,0],
+            [1932,6,'Papen','I',0,0,0,1,0],
+            [1932,12,'Schleicher','I',0,0,0,0,0]
+        ];
+        for (var sc of SCHED) {
+            if (Q.year == sc[0] && Q.month == sc[1]) {
+                Q.chancellor = sc[2]; Q.chancellor_party = sc[3];
+                Q.z_in_government = sc[4]; Q.ddp_in_government = sc[5];
+                Q.dvp_in_government = sc[6]; Q.dnvp_in_government = sc[7];
+                Q.spd_in_government = sc[8];
+                Q.last_chancellor_change = Q.time;
+            }
+        }
+        Q.date_idx = idx;
+        // clamp 0-100 stats
+        var clamp100 = ['comintern','united_front','spd_relation','union_influence','cells','revolutionary_mood','resistance'];
+        for (var cv of clamp100) { if (Q[cv] > 100) { Q[cv] = 100; } if (Q[cv] < 0) { Q[cv] = 0; } }
+        // 4. passive repression/legal pressure decays slowly, mood drifts
+        if (Q.repression > 0) { Q.repression -= 0.5; }
+        if (Q.unemployed > 15) { Q.revolutionary_mood += 0.4; }
+        if (Q.revolutionary_mood > 100) { Q.revolutionary_mood = 100; }
+        if (Q.repression > 100) { Q.repression = 100; }
+        if (Q.repression < 0) { Q.repression = 0; }
+        // 5. Comintern subsidy and membership
+        if (Q.comintern > 50 && (Q.month % 6 == 0)) { Q.resources += 1; }
+        if (Q.rfb_strength > 0 && Q.rfb_banned) { Q.rfb_strength -= 2; if (Q.rfb_strength < 0) { Q.rfb_strength = 0; } }
+        Q.party_members = Math.round(Q.party_members + (Q.kpd_normalized*1000 - Q.party_members)/40);
+        // 6. the SA grows with the NSDAP's fortunes
+        Q.sa_strength = Math.round(40 + 6*Q.nsdap_normalized*100);
+    } else {
     // change economic stats...
     // we're basically implicity drawing a Philips curve
     // budget deficits lead to some inflation
@@ -460,6 +535,7 @@ if (Q.month_actions >= 1) {
             Q.catholics_spd -= 6/12;
         }
     }
+    }
 }
 Q.has_event = 0;
 // check if there are any cards in #event, and then go to main if not.
@@ -490,6 +566,6 @@ go-to: events_choice if has_event = 1; main if has_event = 0 and (difficulty = 0
 
 @events_choice
 
-- #event
+- #kpd_event
 
 # This scene is solely for updating numbers after events, and routing to special events.

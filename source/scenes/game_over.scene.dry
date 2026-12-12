@@ -119,7 +119,7 @@ if ((Q.welfare > 0 && Q.judicial_reform >= 2 && Q.womens_work >= 1 && Q.family_l
 
 @eg_menu
 
-- #endings
+- #kpd_endings
 - @end_game: End game.
 
 
@@ -648,6 +648,71 @@ go-to: eg_menu if started == 1; root.start_menu_2 if started == 0
 
 [? if not achievement_stolperstein: **Stolperstein** - we lost, but history might memorialize us... ?]
 
+
+@kpd_blocked
+view-if: outcome == "blocked"
+title: Hitler has been stopped.
+tags: kpd_endings
+go-to: eg_menu
+
+In January 1933 the working class of Germany, divided for years, was united just long enough to stop Hitler. The KPD has become the second-largest workers' party, with [+ kpd_r +]% of the vote in the last Reichstag election.
+
+[? if spd_relation >= 40 : The united front with the SPD, once unthinkable, has become the foundation of the anti-fascist coalition. ?][? if spd_relation < 40 : Relations with the Social Democrats remain bitter, and the front that stopped Hitler is fragile. ?]
+
+[? if comintern >= 60 : Moscow regards our leadership with approval. ?][? if comintern < 30 : Moscow regards our independent course with suspicion. ?]
+
+@kpd_won
+view-if: outcome == "civil_war_won"
+title: The workers have broken Hitler.
+tags: kpd_endings
+go-to: eg_menu
+
+A general strike and the armed workers' formations toppled the Hitler government within days of its formation. The Reichswehr stayed in its barracks, and the capitalists' coup collapsed.
+
+[? if spd_relation >= 50 : A provisional workers' government is formed by the SPD, the KPD and the unions together. ?][? if spd_relation < 50 : The KPD and its allies in the factories now hold power in much of Germany, and the Social Democratic leaders are on the defensive. ?]
+
+What the new Germany will look like is unclear: a socialist republic, a soviet republic, or a more complicated state of affairs. But Hitler has been stopped, and the workers' movement has a chance to remake Germany.
+
+@kpd_long_war
+view-if: outcome == "civil_war_long"
+title: Germany is in civil war.
+tags: kpd_endings
+go-to: eg_menu
+
+Hitler is in power, but the workers' districts have risen. Our party and the Social Democrats are fighting side by side in the Ruhr and in Saxony, against the Reichswehr, the SA and the police. The outcome is uncertain.
+
+@kpd_defeat
+view-if: outcome == "civil_war_lost"
+title: The uprising is crushed.
+tags: kpd_endings
+go-to: eg_menu
+
+The call for resistance was made too late, or too weakly. Thousands of our comrades are in the first camps, and the party has been banned. Hitler is in undisputed control.
+
+[? if social_fascism = 1 : The line that called the Social Democrats "social fascists" now seems a tragic mistake. ?]
+
+@kpd_underground
+view-if: outcome == "underground"
+title: Underground.
+tags: kpd_endings
+go-to: eg_menu
+
+Hitler is in power and the party is outlawed. But our cells survive, our cadres are scattered through the country and abroad, and the Nazi dictatorship will have to be fought for many years.
+
+@kpd_legal
+view-if: outcome == "legal"
+title: Banned.
+tags: kpd_endings
+go-to: eg_menu
+
+We believed the Nazis could be defeated by legal means. The Reichstag fire has proved that wrong, and the party is crushed almost without a fight. Hitler is in undisputed control over Germany.
+
+@kpd_stats
+title: Party statistics
+tags: kpd_endings
+go-to: eg_menu
+
+At the end of the game, the party has about [+ party_members +] thousand members, [+ kpd_r +]% of the vote in the last election, and the confidence of the Comintern stands at [+ comintern +] (out of 100). United front: [+ united_front +]. Resistance: [+ resistance +].
 
 @end_game
 game-over: true

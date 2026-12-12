@@ -1,0 +1,42 @@
+title: The Prussian Coup
+subtitle: July 20, 1932
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 102
+max-visits: 1
+face-image: img/Reichswehr.jpg
+
+= The Prussian Coup, July 1932
+
+On July 20, Chancellor Franz von Papen has used an emergency decree to depose the Prussian government of Otto Braun and install himself as Reich Commissioner. The Reichswehr has occupied government buildings in Berlin. Three days ago, in Altona, a Nazi march led to a street battle in which at least a dozen people were killed, and Papen has used it as his pretext.
+
+The Social Democratic government in Prussia has said it will not resist except by legal means. The free trade unions are urging calm.
+
+The party leadership has called for a general strike. But will anyone follow?
+
+- @strike: Call an immediate general strike, with or without the SPD.
+- @appeal: Appeal to the SPD and the unions to jointly call a general strike.
+- @nothing: Do not call a strike. We cannot do it alone.
+
+@strike
+on-arrival: {!
+Q.general_strike_called = 1;
+Q.comintern += 4; Q.repression += 8; Q.revolutionary_mood += 3;
+if (Q.united_front >= 55 && Q.spd_relation >= 35 && Q.union_influence >= 35) {
+    Q.resistance += 6; Q.workers_kpd += 2; Q.strike_response = 'big';
+} else {
+    Q.resistance += 1; Q.workers_kpd -= 1; Q.strike_response = 'small';
+}
+!}
+
+[? if strike_response = 'big' : The call goes out, and in the factories where we have influence, work stops. In several Berlin districts, and in parts of the Ruhr, there are real stoppages. It does not become a general strike, but it shows that part of the working class is willing to resist. ?][? if strike_response = 'small' : Our call goes out, but the unions say nothing, the Social Democratic leaders say nothing, and almost no one stops work. Millions of unemployed have little to strike against, and the employers' reserve army is enormous. The call is a failure. ?]
+
+@appeal
+on-arrival: united_front += 8; spd_relation += 6; resistance += 3; comintern -= 4
+
+We send an open letter to the SPD executive and the union federation, proposing a joint general strike. They do not accept, but the proposal is widely published, and many workers now know it was refused.
+
+@nothing
+on-arrival: comintern -= 6; left_kpd_dissent += 4; ultraleft_dissent += 6; united_front -= 2
+
+We stay quiet. Papen's coup succeeds without any resistance at all.

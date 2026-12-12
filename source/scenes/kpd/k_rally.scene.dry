@@ -1,0 +1,49 @@
+title: Mass Demonstration
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: kpd_rally_timer <= 0
+on-arrival: month_actions += 1; kpd_rally_timer = 5
+card-image: img/kpd_march.jpg
+go-to: rally_go; sa_disrupt if sa_strength > 150 and not sa_banned and year >= 1927
+
+The party can mobilize its members and sympathizers for a large demonstration in the city streets.
+
+@sa_disrupt
+
+The SA has gathered to disrupt our march, and the police are standing by.
+
+- @rfb_defend: Send the Rotfrontkämpferbund to clear the way.
+- @avoid: Redirect the march to a working-class district.
+- @cancel: Cancel the demonstration.
+
+@rfb_defend
+view-if: rfb_strength > 0 and not rfb_banned
+on-arrival: rfb_result = rfb_strength*rfb_militancy - sa_strength*0.5; strife += 1; repression += 3
+go-to: rfb_win if rfb_result >= 0; rfb_lose if rfb_result < 0
+
+@rfb_win
+on-arrival: workers_kpd += 2; unemployed_kpd += 1; workers_nsdap -= 1
+go-to: rally_go
+
+Our RFB men hold the street. The march goes on, and the crowd's morale is high.
+
+@rfb_lose
+on-arrival: workers_nsdap += 2; rfb_strength -= 20; workers_kpd -= 1
+
+The SA outnumbers us on this street. The march dissolves in a brawl, and the police arrest our people, not theirs.
+
+@avoid
+on-arrival: workers_kpd += 1
+
+We redirect the march to Wedding, where we are strong. Smaller, but safe.
+
+@cancel
+on-arrival: workers_nsdap += 2; workers_kpd -= 1
+
+The SA claims a victory of its own.
+
+@rally_go
+on-arrival: workers_kpd += 3*(1-dissent); unemployed_kpd += 2*(1-dissent); workers_spd -= 1; repression += 2; revolutionary_mood += 1
+
+Tens of thousands of workers march behind the red banners. The Rote Fahne will describe it as a show of strength; the police will count the arrests.

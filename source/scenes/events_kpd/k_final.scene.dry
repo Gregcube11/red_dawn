@@ -1,0 +1,99 @@
+title: January 1933
+subtitle: The decision
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 108
+max-visits: 1
+priority: 5
+on-arrival: {!
+// How strong is the anti-fascist front, and will it hold in the final crisis?
+var score = 0.35*Q.united_front + 2.0*Q.resistance + 0.2*Q.spd_relation + 0.15*Q.union_influence + 0.1*Q.cells;
+if (Q.general_strike_called) { score += 4; }
+if (Q.nsdap_normalized*100 > 20) { score -= (Q.nsdap_normalized*100 - 20); }
+if (Q.social_fascism) { score -= 4; }
+Q.block_score = Math.round(score);
+if (Q.block_score >= 80) {
+    Q.hitler_blocked = 1;
+    Q.chancellor = 'Schleicher'; Q.chancellor_party = 'I';
+} else {
+    Q.hitler_blocked = 0;
+    Q.chancellor = 'Hitler'; Q.chancellor_party = 'NSDAP';
+    Q.president_party = 'I';
+}
+!}
+face-image: img/hindenburg_election.jpg
+go-to: blocked if hitler_blocked = 1; appointed if hitler_blocked = 0
+
+@blocked
+on-arrival: outcome = 'blocked'; resistance += 3; comintern += 2; workers_kpd += 2
+
+= The Republic Holds, For Now
+
+In the last days of January, the rumors that Hitler will be appointed Chancellor spread across Berlin. This time, something has changed.
+
+Social Democratic and Communist workers are in the streets together, and the union leaders have been told by their members that there will be a general strike if the President names Hitler. Hindenburg's advisers, the generals and the industrialists see a risk of civil war.
+
+[? if president = "Marx" : President Marx will not appoint him in any event. ?]Hitler is not named. General von Schleicher remains Chancellor, for the time being.
+
+This is not a victory, and the crisis of the Republic is far from over. But for a moment, a united working class has changed the course of history.
+
+@appointed
+on-arrival: outcome = 'appointed'
+
+= Hitler is Chancellor
+
+On January 30, 1933, President Hindenburg appoints Adolf Hitler Chancellor of Germany, at the head of a coalition government with the Nationalists. Torchlight parades march through the Brandenburg Gate.
+
+[? if social_fascism = 1 : For years our party has said that the Social Democrats were the main enemy, and that fascism would not come to power. ?]The party leadership has declared that a Hitler government will be a short-lived experiment, and that "after Hitler, our turn". But the Nazis have already shown how they treat their enemies, and in the streets, SA men are attacking our members.
+
+The party must decide.
+
+- @general_strike: Call for an immediate general strike and armed resistance.
+- @underground: Prepare to go underground, and organize the party for a long struggle.
+- @parliament: Rely on the Reichstag elections and legal opposition.
+
+@general_strike
+on-arrival: {!
+Q.general_strike_called = 1;
+var power = 0.35*Q.united_front + 0.3*Q.rfb_strength/10 + 0.2*Q.union_influence + 0.15*Q.cells + 2*Q.resistance + 0.1*Q.revolutionary_mood;
+if (Q.rfb_banned) { power -= 5; }
+Q.fight_power = Math.round(power);
+if (Q.fight_power >= 105) { Q.outcome = 'civil_war_won'; }
+else if (Q.fight_power >= 72) { Q.outcome = 'civil_war_long'; }
+else { Q.outcome = 'civil_war_lost'; }
+!}
+go-to: gs_won if outcome = 'civil_war_won'; gs_long if outcome = 'civil_war_long'; gs_lost if outcome = 'civil_war_lost'
+
+@gs_won
+on-arrival: long_war = 0; total_defeat = 0
+go-to: game_over
+
+The call goes out, and this time the workers respond. Millions walk out, the railways stop, and in the Ruhr and in Berlin, the RFB and the Reichsbanner, who have not been on friendly terms, are armed and in the streets together. The Reichswehr hesitates, and in the end it will not move against the strike without orders it does not receive.
+
+The Hitler government cannot govern, and it falls within days.
+
+@gs_long
+on-arrival: long_war = 1; civil_war_seen = 1
+go-to: game_over
+
+The call goes out, and parts of the working class respond. In several cities, fighting breaks out, and in Saxony and the Ruhr, workers' militias control entire districts for weeks. But the Reichswehr and the SA are against us, and the leadership of the Social Democrats and the unions urges calm.
+
+The result is not a quick victory, nor a quick defeat. The country is plunged into civil war.
+
+@gs_lost
+on-arrival: total_defeat = 1; civil_war_seen = 1
+go-to: game_over
+
+The call goes out, but the working class, divided and battered by the Depression, cannot answer it. The police and the SA move in, and within days our leaders are arrested, our offices are occupied and our press is shut. After the Reichstag fire, the party is banned.
+
+@underground
+on-arrival: outcome = 'underground'
+go-to: game_over
+
+We order the leadership into exile and the cadres into hiding. Within weeks, the Nazis have begun mass arrests, and in the weeks that follow, thousands of our members are imprisoned in the first camps. But much of the apparatus survives, and so, in the cells and the workshops, does the resistance.
+
+@parliament
+on-arrival: outcome = 'legal'
+go-to: game_over
+
+We say that the Nazis must be defeated at the ballot box. Within a month, the Reichstag has burned and our deputies are in prison. There is no election, or none worth the name.

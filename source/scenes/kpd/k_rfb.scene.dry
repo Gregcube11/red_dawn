@@ -1,0 +1,30 @@
+title: Rotfrontkämpferbund
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: kpd_rfb_timer <= 0 and (year >= 1925 or (year = 1924 and month >= 7)) and not rfb_banned
+on-arrival: month_actions += 1; kpd_rfb_timer = 5
+card-image: img/redfront.jpg
+
+The Red Front-Fighters' League is our uniformed defense formation. It gives our members confidence in the streets, but it also gives the authorities a pretext to attack us.
+
+[? if rfb_founded = 0 : The RFB does not yet exist. We are founding it this month. ?]
+
+- @recruit: Recruit and drill new members.
+- @discipline: Tighten discipline and keep it out of provocations.
+- @militant: Prepare it for open street fighting.
+
+@recruit
+on-arrival: rfb_founded = 1; rfb_strength += 60; rfb_militancy += 0.02; unemployed_kpd += 1; repression += 2
+
+Uniformed ranks march in step through working-class neighborhoods. The state starts to pay attention.
+
+@discipline
+on-arrival: rfb_founded = 1; rfb_strength += 20; rfb_militancy -= 0.02; repression -= 2; workers_kpd += 1
+
+We keep the RFB on a short leash, and its image as a disciplined workers' force improves.
+
+@militant
+on-arrival: rfb_founded = 1; rfb_strength += 40; rfb_militancy += 0.08; repression += 5; revolutionary_mood += 2; strife += 1; resistance += 1
+
+The RFB begins to arm and prepare for street fights. The authorities are watching.

@@ -65,7 +65,7 @@ Q.dissent = 0.05;
 Q.dissent_percent = 5;
 
 // factions
-Q.factions = ['left', 'center', 'labor', 'reformist', 'neorevisionist'];
+Q.factions = ['ultraleft', 'left_kpd', 'mittel', 'right_kpd']; // KPD factions (Red Dawn)
 // should this be normalized to 100%?
 Q.left_strength = 15;
 Q.left_dissent = 20;
@@ -90,6 +90,42 @@ Q.mittel_strength = 15;
 Q.mittel_dissent = 10;
 Q.right_kpd_strength = 25;
 Q.right_kpd_dissent = 25;
+
+// ---- Red Dawn: KPD-specific state ----
+Q.comintern = 50;          // Moscow's confidence in our leadership (0-100)
+Q.united_front = 10;       // rank-and-file SPD/KPD cooperation (0-100)
+Q.spd_relation = 15;       // relations with the SPD leadership (0-100)
+Q.union_influence = 15;    // our influence inside the trade unions (0-100)
+Q.cells = 15;              // strength of our factory cells (0-100)
+Q.repression = 15;         // state repression of the party (0-100)
+Q.revolutionary_mood = 10; // readiness of the masses for open struggle (0-100)
+Q.social_fascism = 0;      // 1 = party has adopted the 'Third Period' line
+Q.third_period_seen = 0;
+Q.line_decision = 0;
+Q.rfb_strength = 0;        // RFB is founded in July 1924
+Q.rfb_militancy = 0.5;
+Q.rfb_banned = 0;
+Q.rfb_founded = 0;
+Q.thalmann_leader = 0;     // 1 once Thaelmann leads the party
+Q.resistance = 0;          // accumulated anti-fascist preparedness
+Q.hitler_blocked = 0;
+Q.general_strike_called = 0;
+Q.election_index = 0;
+Q.date_idx = 0;
+Q.hindenburg_elected = 0;
+Q.ebert_dead = 0;
+Q.last_chancellor_change = 0;
+Q.party_members = 120;     // thousands
+// Red Dawn timers (registered after Q.timers is defined)
+Q.kpd_rally_timer = 0; Q.kpd_press_timer = 0; Q.kpd_cells_timer = 0; Q.kpd_unions_timer = 0;
+Q.kpd_unemployed_timer = 0; Q.kpd_rfb_timer = 0; Q.kpd_redaid_timer = 0; Q.kpd_funds_timer = 0;
+Q.kpd_theory_timer = 0; Q.kpd_ufront_timer = 0; Q.kpd_antifa_timer = 0; Q.kpd_moscow_timer = 0;
+Q.kpd_purge_timer = 0; Q.kpd_speech_timer = 0; Q.kpd_referendum_timer = 0; Q.kpd_strike_timer = 0;
+Q.kpd_march_timer = 0; Q.kpd_defense_timer = 0; Q.kpd_soviet_timer = 0; Q.kpd_culture_timer = 0;
+Q.kpd_leadership_timer = 0;
+// KPD advisors (none of the old SPD ones)
+Q.thalmann_advisor = 1; Q.pieck_advisor = 1; Q.munzenberg_advisor = 1;
+Q.zetkin_advisor = 1; Q.fischer_advisor = 1; Q.brandler_advisor = 1; Q.neumann_advisor = 0;
 
 // secret events...
 Q.unions_independent = 0;
@@ -585,6 +621,7 @@ Q.timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
             'high_inflation', 'banking_crisis', 'march_on_berlin',
             'understanding_enemy', 'schleichers_schemes',
             'hindenburg_dismissal'];
+Q.timers = Q.timers.concat(['kpd_rally','kpd_press','kpd_cells','kpd_unions','kpd_unemployed','kpd_rfb','kpd_redaid','kpd_funds','kpd_theory','kpd_ufront','kpd_antifa','kpd_moscow','kpd_purge','kpd_speech','kpd_referendum','kpd_strike','kpd_march','kpd_defense','kpd_soviet','kpd_culture','kpd_leadership']);
 Q.advisor_action_timer = 0;
 // party affairs timers
 Q.confronting_nazis_timer = 0;
@@ -640,12 +677,12 @@ Q.hindenburg_dismissal_timer = 0;
 
 
 // all the initial advisors are centrists.
-Q.wels_advisor = 1; // Otto Wels
-Q.muller_advisor = 1; // Hermann Müller
+Q.wels_advisor = 0; // legacy SPD advisor (disabled)
+Q.muller_advisor = 0; // legacy SPD advisor (disabled)
 Q.muller_dead = 0;
 // okay I know Arthur Crispien was a leader irl but i couldn't find much interesting about him...
 Q.crispien_advisor = 0; // Arthur Crispien
-Q.hilferding_advisor = 1; // Rudolf Hilferding
+Q.hilferding_advisor = 0; // legacy SPD advisor (disabled)
 
 // left advisors
 Q.sender_advisor = 0; // Toni Sender

@@ -1,0 +1,28 @@
+title: Culture and Agitprop
+new-page: true
+is-card: true
+tags: kpd_opposition
+view-if: kpd_culture_timer <= 0
+on-arrival: month_actions += 1; kpd_culture_timer = 6
+card-image: img/Kollwitz_Weavers.jpg
+
+Willi Münzenberg's media network and the agitprop troupes give our message a cultural form that the party apparatus could never manage alone.
+
+- @illustrated: Support the workers' illustrated magazine and press.
+- @theatre: Support workers' theatre and agitprop troupes.
+- @film: Back worker photography and film clubs.
+
+@illustrated
+on-arrival: workers_kpd += 1; new_middle_kpd += 2; resources += 1
+
+The magazines reach hundreds of thousands, and writers and artists begin to work with us.
+
+@theatre
+on-arrival: workers_kpd += 2; unemployed_kpd += 1; repression += 1
+
+Agitprop troupes perform in courtyards and at factory gates.
+
+@film
+on-arrival: new_middle_kpd += 1; workers_kpd += 1; united_front += 2
+
+Cheap film screenings fill the working-class halls and cross party lines.

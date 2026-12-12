@@ -1,0 +1,32 @@
+title: The Frankfurt Congress
+subtitle: A party in ruins chooses its leaders
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 3
+max-visits: 1
+face-image: img/kpd_2.jpg
+
+= The Frankfurt Congress, April 1924
+
+The party has been legal again for only a few weeks. The failed German October has left it in confusion: the leadership under Heinrich Brandler is blamed for the defeat, and the left wing under Ruth Fischer and Arkadi Maslow demands a break with the policies of the past.
+
+At the party congress in Frankfurt, the delegates must choose a direction.
+
+- @left: Back Fischer and Maslow: the party needs a revolutionary line.
+- @mittel: Back a compromise: the Mittelgruppe of Ernst Meyer and Clara Zetkin.
+- @right: Defend Brandler and Thalheimer: patient work and the united front.
+
+@left
+on-arrival: ultraleft_strength += 18; left_kpd_strength += 6; right_kpd_strength -= 12; right_kpd_dissent += 10; comintern += 6; united_front -= 4; spd_relation -= 4
+
+The left wins an overwhelming majority. Fischer is elected chair and Brandler's group is removed from the leadership. Zinoviev in Moscow is pleased, and the Social Democrats see in our new line proof that we have no interest in cooperation.
+
+@mittel
+on-arrival: mittel_strength += 14; ultraleft_dissent += 8; right_kpd_dissent += 4; comintern -= 2
+
+We try to find a middle path, but the left has the numbers. It takes the Central Committee anyway, and we gain only a voice.
+
+@right
+on-arrival: right_kpd_strength += 10; ultraleft_dissent += 14; comintern -= 8; united_front += 3; spd_relation += 3
+
+Brandler's defenders find themselves isolated. The left win and the Comintern warns that the party's continued allegiance is in question.

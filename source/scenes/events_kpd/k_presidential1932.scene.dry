@@ -1,0 +1,32 @@
+title: The Presidential Election of 1932
+subtitle: Hindenburg, Hitler, or Thälmann?
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 98
+max-visits: 1
+face-image: img/hindenburg_election.jpg
+
+= The Presidential Election, March 1932
+
+Hindenburg's term is ending, and the Nazis have found their candidate in Adolf Hitler. The Social Democrats, Catholics and most of the middle-class parties will back the old Field Marshal as the only way to stop him. The Nationalists run a candidate of their own.
+
+For the party, there is no question of supporting a militarist President. But the question is how to run.
+
+- @thalmann: Run Ernst Thälmann with the slogan "A vote for Hindenburg is a vote for Hitler".
+- @antifa: Run Thälmann, but make Hitler the main target, not the SPD.
+- @withdraw: Withdraw Thälmann in the runoff and call for a vote against Hitler.
+
+@thalmann
+on-arrival: workers_kpd += 2; comintern += 6; united_front -= 6; spd_relation -= 5
+
+Thälmann gets about 13 percent in the first round, and about 10 percent in the second. Hindenburg wins re-election with the votes of the SPD, and Hitler receives 13 million votes. The Social Democrats call it a vote for the Republic.
+
+@antifa
+on-arrival: workers_kpd += 2; comintern += 1; united_front += 4; spd_relation += 2; resistance += 2; workers_nsdap -= 1
+
+Thälmann runs as an anti-fascist candidate, and our speakers concentrate on Hitler. The result is much the same, but the tone changes.
+
+@withdraw
+on-arrival: comintern -= 18; united_front += 10; spd_relation += 8; resistance += 3; ultraleft_dissent += 12; mittel_strength += 6
+
+We withdraw Thälmann in the second round, and call on our voters to vote against Hitler. Moscow is furious. But for the first time since the Republic's founding, a united front against fascism has been tried.

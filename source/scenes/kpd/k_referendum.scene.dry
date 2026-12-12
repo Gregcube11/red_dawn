@@ -1,0 +1,34 @@
+title: A People's Petition
+new-page: true
+is-card: true
+tags: kpd_opposition
+view-if: kpd_referendum_timer <= 0 and year >= 1925
+on-arrival: month_actions += 1; kpd_referendum_timer = 10
+card-image: img/poster_2.jpg
+
+The constitution allows the people to petition for a referendum. A campaign can force a national debate, even if it ends in defeat.
+
+- @princes: Expropriation of the princely houses, jointly with the SPD.
+- @panzer: Against the building of "Panzerkreuzer A".
+- @debts: Against reparations and the burden on the workers.
+- @skip: Not now.
+
+@princes
+view-if: year >= 1925 and year <= 1927
+on-arrival: workers_kpd += 2; united_front += 8; spd_relation += 4; new_middle_kpd += 1; resources -= 1
+
+In the campaign to expropriate the old royal houses without compensation, we work shoulder to shoulder with Social Democrats and trade unionists. For a brief moment the two workers' parties speak with one voice.
+
+@panzer
+view-if: year >= 1928
+on-arrival: workers_kpd += 2; unemployed_kpd += 1; new_middle_kpd += 1; united_front += 3; spd_relation -= 2; resources -= 1
+
+We launch a petition against the cruiser, and it forces the SPD ministers to defend a policy they once campaigned against.
+
+@debts
+view-if: year >= 1926
+on-arrival: workers_kpd += 1; old_middle_nsdap += 1; new_middle_nsdap += 1; united_front -= 1; comintern += 2
+
+Our campaign echoes some of the arguments the nationalists use, and some in the party find the overlap uncomfortable.
+
+@skip

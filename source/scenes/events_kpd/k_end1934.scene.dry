@@ -1,0 +1,15 @@
+title: A New Year
+subtitle: One year after
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 120 and hitler_blocked = 1
+max-visits: 1
+priority: 6
+go-to: game_over
+face-image: img/Hindenburg_head.jpg
+
+= January 1934
+
+A year has passed since the great crisis. The Republic is battered, and the Depression is only slowly ebbing, but Hitler is not Chancellor, and the Nazi party is in retreat.
+
+Our party has been a part of that. Whether it will become something more is for another day.

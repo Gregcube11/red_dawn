@@ -1,0 +1,28 @@
+title: Fundraising and Moscow's Subsidy
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: kpd_funds_timer <= 0
+on-arrival: month_actions += 1; kpd_funds_timer = 6
+card-image: img/poster_0.jpg
+
+A modern mass party needs money for press, organizers, and legal aid. We depend on dues and collections, and on the Comintern.
+
+- @dues: Collect dues and organize a campaign among members.
+- @moscow: Ask Moscow for support.
+- @fronts: Raise funds through front organizations.
+
+@dues
+on-arrival: resources += 2
+
+The cells collect dues door to door. It is slow but independent.
+
+@moscow
+on-arrival: resources += 3*(comintern/50); comintern -= 3
+
+Moscow sends funds, along with reminders about who sets the line.
+
+@fronts
+on-arrival: resources += 2; new_middle_kpd += 1; repression += 1
+
+Sympathetic organizations, from the International Workers' Aid to film clubs, bring in funds and visibility.

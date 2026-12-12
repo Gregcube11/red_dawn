@@ -1,0 +1,36 @@
+title: Party Leadership
+is-pinned-card: true
+tags: kpd_advisor
+card-image: img/Mann_der_Arbeit.jpg
+view-if: kpd_leadership_timer = 0
+new-page: true
+
+= Party Leadership
+
+The Central Committee is the center of the party, and the factions are all trying to influence its decisions.
+
+- @ultra: Back the ultra-left.
+- @left_: Back the Thälmann left.
+- @middle: Back the Mittelgruppe.
+- @right_: Back the Right.
+- @root: Return to main
+
+@ultra
+on-arrival: kpd_leadership_timer = 4; ultraleft_strength += 6; ultraleft_dissent -= 5; right_kpd_dissent += 3; comintern += 1
+
+The ultra-left gains influence in the Central Committee.
+
+@left_
+on-arrival: kpd_leadership_timer = 4; left_kpd_strength += 6; left_kpd_dissent -= 5; mittel_dissent += 2; comintern += 3
+
+The Thälmann group gains ground, with the support of the Comintern.
+
+@middle
+on-arrival: kpd_leadership_timer = 4; mittel_strength += 6; mittel_dissent -= 5; ultraleft_dissent += 3; comintern -= 1
+
+The Conciliators under Ernst Meyer gain a larger voice.
+
+@right_
+on-arrival: kpd_leadership_timer = 4; right_kpd_strength += 6; right_kpd_dissent -= 5; ultraleft_dissent += 4; comintern -= 4
+
+The Right gains influence, which worries Moscow.

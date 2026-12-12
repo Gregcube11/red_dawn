@@ -1,0 +1,34 @@
+title: The Reichstag Tribune
+new-page: true
+is-card: true
+tags: kpd_opposition
+view-if: kpd_speech_timer <= 0 and kpd_r >= 3
+on-arrival: month_actions += 1; kpd_speech_timer = 4
+card-image: img/reichstag_2.jpg
+
+Our deputies have a platform in the Reichstag. The bourgeois parties do not take them seriously, but the workers read the speeches in the Rote Fahne.
+
+- @expose: Use the tribune to expose scandals and corruption.
+- @obstruct: Obstruct parliamentary proceedings.
+- @bill: Introduce a bill for workers' relief that we know will fail.
+- @immunity: Use parliamentary immunity to defend comrades.
+
+@expose
+on-arrival: new_middle_kpd += 1; workers_kpd += 1; repression += 1
+
+Our deputies read from stolen documents and the press carries the story.
+
+@obstruct
+on-arrival: workers_kpd += 2; new_middle_kpd -= 1; repression += 3; revolutionary_mood += 1
+
+We disrupt a vote in the Reichstag. Some workers cheer; the respectable press calls us a rabble.
+
+@bill
+on-arrival: unemployed_kpd += 2; workers_kpd += 1; workers_spd -= 1; spd_relation += 1
+
+We introduce a bill for a wealth tax, unemployment benefits and the seven-hour day. The bourgeois parties reject it; the Social Democrats must decide whether to vote against it.
+
+@immunity
+on-arrival: repression -= 4; cells += 1
+
+Our deputies shield comrades from arrest, at least for a while.

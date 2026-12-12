@@ -1,0 +1,42 @@
+title: Ernst Thälmann
+is-pinned-card: true
+tags: kpd_advisor
+card-image: img/portraits/ThälmannErnst.jpg
+view-if: thalmann_advisor = 1
+new-page: true
+
+= Ernst Thälmann
+
+A Hamburg dockworker and the hero of the Hamburg uprising, Thälmann is a popular speaker, and the favorite of the rank and file, if not of the intellectuals. Moscow sees him as reliable.
+
+- @speak
+- @discipline
+- @moscow_link
+- @root: Return to main
+
+@speak
+title: Mass Speeches
+subtitle: Thälmann tours the industrial districts.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_kpd += 3*(1-dissent); unemployed_kpd += 2*(1-dissent); repression += 2
+
+Thälmann's speeches draw large crowds, and he is a skilled orator before dockers and metalworkers.
+
+@discipline
+title: Party Discipline
+subtitle: Impose order on the apparatus.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; ultraleft_dissent -= 3; left_kpd_dissent -= 3; right_kpd_dissent += 3; comintern += 2
+
+Thälmann tightens the line, and criticism is silenced, for better or worse.
+
+@moscow_link
+title: Contact with Moscow
+subtitle: Thälmann has the confidence of Stalin.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; comintern += 7; resources += 1
+
+Thälmann travels to Moscow, and returns with Moscow's confidence and money.

@@ -1,0 +1,32 @@
+title: Black Thursday
+subtitle: The Depression begins
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 69
+max-visits: 1
+face-image: img/bankrun.jpg
+
+= The Crash, October 1929
+
+The New York stock market has collapsed, and the American loans on which German recovery has depended will soon dry up. Gustav Stresemann, the Republic's most capable foreign minister, died only weeks ago. Unemployment is already rising.
+
+The Comintern predicted exactly this: the final crisis of capitalism. Now the party must decide what to make of it.
+
+- @offensive: The revolutionary upswing has begun: prepare for open struggle.
+- @organize: Organize the unemployed and defend their immediate interests.
+- @demands: Put forward a program of concrete demands for the whole working class.
+
+@offensive
+on-arrival: revolutionary_mood += 8; comintern += 6; repression += 6; unemployed_kpd += 3; rfb_strength += 20
+
+We proclaim the beginning of the revolutionary crisis. The mood in many factories is receptive, and the police take note.
+
+@organize
+on-arrival: unemployed_kpd += 5; workers_kpd += 2; cells += 4; comintern += 1
+
+Our unemployed committees sign up thousands of new members at the labor exchanges.
+
+@demands
+on-arrival: workers_kpd += 2; unemployed_kpd += 2; united_front += 5; spd_relation += 2; comintern -= 2
+
+We propose a program of public works, a shorter working week and a tax on the rich, and call on all workers' organizations to join the struggle.

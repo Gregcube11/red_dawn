@@ -1,0 +1,32 @@
+title: The Wittorf Affair
+subtitle: A scandal that threatens the leader
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 56
+max-visits: 1
+face-image: img/Mann_der_Arbeit.jpg
+
+= The Wittorf Affair, September 1928
+
+John Wittorf, a close friend of Ernst Thälmann and a party official in Hamburg, has been found embezzling party funds. Thälmann tried to keep the matter quiet, and the news has leaked. The Central Committee has voted to remove Thälmann from the leadership.
+
+But Stalin favors Thälmann, and the Comintern is about to weigh in.
+
+- @remove: Let the Central Committee's decision stand.
+- @appeal: Appeal to Moscow and let the Comintern decide.
+- @defend: Defend Thälmann and denounce the "conspirators".
+
+@remove
+on-arrival: thalmann_leader = 0; comintern -= 14; right_kpd_strength += 6; mittel_strength += 6; left_kpd_dissent += 8
+
+The Central Committee's vote stands for a few days. Then a telegram arrives from the Comintern, and the decision is reversed. Those who voted against Thälmann are quietly removed.
+
+@appeal
+on-arrival: thalmann_leader = 1; comintern += 4; right_kpd_strength -= 4; left_kpd_strength += 4
+
+Moscow restores Thälmann, and he is more firmly in power than before.
+
+@defend
+on-arrival: thalmann_leader = 1; comintern += 8; left_kpd_strength += 6; right_kpd_strength -= 8; right_kpd_dissent += 10; mittel_dissent += 4
+
+Thälmann's defenders win. Brandler's group, which saw an opening, is expelled the following year.

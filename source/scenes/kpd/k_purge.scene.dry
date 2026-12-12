@@ -1,0 +1,34 @@
+title: Discipline and Expulsions
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: kpd_purge_timer <= 0 and (right_kpd_dissent >= 15 or ultraleft_dissent >= 15 or mittel_dissent >= 15)
+on-arrival: month_actions += 1; kpd_purge_timer = 8
+card-image: img/Mann_der_Arbeit.jpg
+
+The party is divided. Some members call for expulsions, while others warn that a purge will cost us thousands of members.
+
+- @right: Expel the Right opposition (Brandlerites).
+- @left: Discipline the ultra-left.
+- @compromise: Seek a compromise between the factions.
+- @leave: Leave things as they are.
+
+@right
+on-arrival: right_kpd_strength -= 8; right_kpd_dissent += 5; ultraleft_strength += 3; left_kpd_strength += 5; comintern += 5; workers_kpd -= 1; united_front -= 3
+
+Hundreds of "rightists" are expelled, and they form the Communist Party Opposition (KPO), which takes some union cadres with it.
+
+@left
+on-arrival: ultraleft_strength -= 7; ultraleft_dissent += 5; right_kpd_strength += 3; mittel_strength += 3; comintern -= 4; workers_kpd -= 1
+
+We discipline the ultra-lefts for adventurism. They accuse us of betraying the revolution, and Moscow is not thrilled.
+
+@compromise
+on-arrival: ultraleft_dissent -= 3; right_kpd_dissent -= 3; mittel_dissent -= 3; mittel_strength += 3; comintern -= 1
+
+We find a formula that satisfies no one fully, but the party stays together.
+
+@leave
+on-arrival: ultraleft_dissent += 2; right_kpd_dissent += 2; mittel_dissent += 2
+
+The disputes continue to simmer.

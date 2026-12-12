@@ -1,0 +1,28 @@
+title: Red Aid
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: kpd_redaid_timer <= 0 and repression >= 10
+on-arrival: month_actions += 1; kpd_redaid_timer = 5
+card-image: img/international.jpg
+
+Red Aid supports imprisoned comrades and their families, and defends them in court. Repression makes this a central task.
+
+- @legal: Fund lawyers for the arrested.
+- @families: Support prisoners' families.
+- @campaign: Run a campaign for the political prisoners.
+
+@legal
+on-arrival: repression -= 8; resources -= 1
+
+Our lawyers win several acquittals, and the police become more careful.
+
+@families
+on-arrival: repression -= 3; workers_kpd += 2; cells += 1
+
+We keep the families of those arrested fed and housed. Loyalty to the party deepens.
+
+@campaign
+on-arrival: new_middle_kpd += 1; workers_spd -= 1; united_front += 2; repression -= 2
+
+A public campaign against class justice wins sympathy even among non-communists.

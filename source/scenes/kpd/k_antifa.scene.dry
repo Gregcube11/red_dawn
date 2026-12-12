@@ -1,0 +1,35 @@
+title: Fight the Fascists
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: kpd_antifa_timer <= 0 and nsdap_normalized >= 0.03
+on-arrival: month_actions += 1; kpd_antifa_timer = 4
+card-image: img/barricades.jpg
+
+The Nazis are on the march, and our neighborhoods are their targets.
+
+- @street: Take the fight to the SA in the streets.
+- @mass_antifa: Build broad anti-fascist committees with other workers.
+- @expose: Expose Nazi connections to big business.
+- @nazi_voters: Appeal to the "proletarian" Nazi voters with national and social slogans.
+
+@street
+on-arrival: strife += 1; sa_strength -= 15; workers_nsdap -= 1; repression += 4; rfb_strength += 10; resistance += 1; revolutionary_mood += 1
+
+Street fights in the working-class districts. Our side takes casualties, but the SA stays out of our neighborhoods.
+
+@mass_antifa
+view-if: social_fascism = 0 or year >= 1932
+on-arrival: united_front += 6; spd_relation += 2; workers_nsdap -= 2; resistance += 2; comintern -= 1 if social_fascism = 1
+
+We form committees with Social Democrats, trade unionists, and the unaffiliated. The Nazis find these harder to counter than our street brawlers.
+
+@expose
+on-arrival: new_middle_nsdap -= 1; workers_nsdap -= 1; repression += 2; resistance += 1
+
+Our press publishes the names of Nazi financiers. Some Nazis lose face, and the police arrest our editors.
+
+@nazi_voters
+on-arrival: workers_nsdap -= 2; unemployed_nsdap -= 2; workers_kpd += 1; comintern -= 2; united_front -= 2
+
+We try to peel away rank-and-file Nazis with a program of "national and social liberation". Some workers return to us, and many in the party find it a distasteful maneuver.

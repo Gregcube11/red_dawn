@@ -1,0 +1,36 @@
+title: The Death of Ebert
+subtitle: A presidential election, and a hard choice
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 13
+max-visits: 1
+face-image: img/hindenburg_election.jpg
+
+= The Death of President Ebert
+
+Friedrich Ebert, the Social Democratic president, has died. A presidential election is scheduled, and the Right has found a candidate in Field Marshal Paul von Hindenburg.
+
+In the first round, we run our own candidate, Ernst Thälmann. He wins just under 2 million votes, and nobody has a majority. For the runoff, the bourgeois Republican parties and the SPD back Wilhelm Marx of the Center. The Right has Hindenburg.
+
+Moscow has instructed us to keep Thälmann in the race. But if we withdraw and back Marx, the result could be different.
+
+- @run: Run Thälmann again, as Moscow has asked.
+- @withdraw: Withdraw Thälmann and call for votes for Marx.
+
+@run
+on-arrival: hindenburg_elected = 1; president = "Hindenburg"; ebert_dead = 1; comintern += 4; spd_relation -= 6; united_front -= 4; workers_kpd += 1; nationalism += 2; pro_republic -= 3
+
+Thälmann runs again and gets about 1.9 million votes. Hindenburg wins by about 900,000 over Marx, and the Social Democrats will remember that our candidate's votes could have prevented it.
+
+@withdraw
+on-arrival: {!
+Q.ebert_dead = 1; Q.comintern -= 12; Q.spd_relation += 8; Q.united_front += 6; Q.ultraleft_dissent += 10; Q.right_kpd_strength += 3;
+if (Q.united_front + Q.spd_relation >= 30) { Q.president = 'Marx'; Q.hindenburg_elected = 0; } else { Q.president = 'Hindenburg'; Q.hindenburg_elected = 1; }
+!}
+
+We withdraw our candidate. The Comintern calls it a capitulation. Wilhelm Marx gets the votes, and he narrows the gap.
+
+[? if united_front + spd_relation >= 30 : It is enough. Marx wins the second round, and Germany's president is a Catholic republican rather than a field marshal. ?]
+
+[? if united_front + spd_relation < 30 : Even so, Hindenburg wins by a narrow margin, and the tide of the Right continues. ?]
+

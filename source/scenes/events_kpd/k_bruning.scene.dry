@@ -1,0 +1,32 @@
+title: The Fall of the Müller Government
+subtitle: Brüning takes over
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 74
+max-visits: 1
+face-image: img/muller_cabinet.jpg
+
+= The Fall of the Grand Coalition, March 1930
+
+The last parliamentary government of the Republic has fallen. The Social Democratic Chancellor Hermann Müller resigned after the coalition parties could not agree on unemployment insurance contributions. President Hindenburg has appointed Heinrich Brüning of the Center Party, a man who intends to govern with presidential decrees.
+
+The Social Democrats are now in opposition, but they are afraid of new elections and may end up tolerating the new government.
+
+- @attack: The SPD has betrayed the workers once again. Attack the "social fascists".
+- @offer: Offer joint action to the Social Democratic workers against the Brüning decrees.
+- @expose: Concentrate on exposing Brüning as the harbinger of fascism.
+
+@attack
+on-arrival: spd_relation -= 5; united_front -= 4; workers_kpd += 2; comintern += 5; ultraleft_strength += 3
+
+We turn our fire on the SPD leaders. In many places the Social Democratic base is angry at its leaders too, but not all of them are willing to listen to us.
+
+@offer
+on-arrival: united_front += 8; spd_relation += 3; workers_kpd += 1; comintern -= 3; mittel_strength += 3
+
+We offer joint action. Some local Social Democrats take us up on it, although the SPD executive does not.
+
+@expose
+on-arrival: workers_kpd += 2; new_middle_kpd += 1; resistance += 1; comintern += 1
+
+Our press describes the new government as the first stage of a fascist dictatorship, and our speeches draw large crowds.

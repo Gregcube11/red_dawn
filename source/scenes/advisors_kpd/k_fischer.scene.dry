@@ -1,0 +1,42 @@
+title: Ruth Fischer
+is-pinned-card: true
+tags: kpd_advisor
+card-image: img/spartakus.jpg
+view-if: fischer_advisor = 1 and year <= 1926
+new-page: true
+
+= Ruth Fischer
+
+Leader of the party's left wing, Fischer and her partner Arkadi Maslow won control of the party in 1924. Her revolutionary rhetoric inspires many young members, and alarms the cautious.
+
+- @bolshevize_
+- @attack_spd
+- @radical_line
+- @root: Return to main
+
+@bolshevize_
+title: Bolshevize the Party
+subtitle: A centralized, disciplined cadre party.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; ultraleft_strength += 6; right_kpd_strength -= 4; cells += 3; comintern += 3
+
+Fischer reorganizes the party along Leninist lines.
+
+@attack_spd
+title: Denounce the SPD Leaders
+subtitle: Mobilize against the "social patriots".
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_spd -= 1; workers_kpd += 1; spd_relation -= 5; united_front -= 4
+
+Fischer attacks the SPD with great verve, although the reaction among Social Democratic workers is hostile.
+
+@radical_line
+title: A Radical Line
+subtitle: Revolutionary action now.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; revolutionary_mood += 4; ultraleft_strength += 4; repression += 5; unemployed_kpd += 2
+
+Her calls for action excite the young, and attract police attention.

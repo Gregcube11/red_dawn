@@ -1,0 +1,42 @@
+title: Willi Münzenberg
+is-pinned-card: true
+tags: kpd_advisor
+card-image: img/weltbune.jpg
+view-if: munzenberg_advisor = 1
+new-page: true
+
+= Willi Münzenberg
+
+The party's propaganda genius, Münzenberg runs a media empire of illustrated magazines, film companies and front organizations that reaches far beyond the party's usual audience.
+
+- @media_empire
+- @fronts
+- @intellectuals
+- @root: Return to main
+
+@media_empire
+title: Expand the Media Empire
+subtitle: Newspapers, magazines and films.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_kpd += 2; new_middle_kpd += 2
+
+Münzenberg's press expands. Illustrated magazines now reach a million readers.
+
+@fronts
+title: Front Organizations
+subtitle: Build broad organizations under our influence.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; united_front += 5; new_middle_kpd += 1; comintern -= 1
+
+Committees for the defense of the Soviet Union, against war and fascism, and in solidarity with striking workers bring in many non-communists.
+
+@intellectuals
+title: Win Over the Intellectuals
+subtitle: Writers, artists and scientists.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; new_middle_kpd += 3; old_middle_kpd += 1; resources += 1
+
+Writers and artists sign appeals, and their support gives us respectability.

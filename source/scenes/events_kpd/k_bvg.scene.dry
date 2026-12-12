@@ -1,0 +1,30 @@
+title: The Berlin Transport Strike
+subtitle: Allies in an unlikely place
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 106
+max-visits: 1
+face-image: img/union_2.jpg
+
+= The Berlin Transport Strike, November 1932
+
+The Berlin transport workers have gone on strike against a wage cut. The official union opposes the strike, but our trade union opposition, the RGO, supports it, and so, strangely, do the Nazi factory cells. Our people and the Nazis find themselves on the same picket lines.
+
+- @join: Support the strike with the Nazis, as the Comintern wishes.
+- @separate: Support the strike, but separately from the Nazis.
+- @stay_out: Stay out of it: it is not our fight.
+
+@join
+on-arrival: workers_kpd += 2; unemployed_kpd += 1; comintern += 4; united_front -= 8; spd_relation -= 5; workers_spd -= 1; workers_nsdap += 1; resistance -= 2
+
+We stand with the Nazis on the picket lines. The strike is a partial success, but the picture of Communists beside brownshirts will be used against us for years.
+
+@separate
+on-arrival: workers_kpd += 1; comintern += 1; union_influence += 2; united_front -= 2
+
+We support the strike, but keep clear of the Nazi cells.
+
+@stay_out
+on-arrival: comintern -= 3; union_influence -= 2; united_front += 2
+
+We stay out of the strike. Our rank and file is divided about it.

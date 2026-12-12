@@ -1,0 +1,42 @@
+title: Wilhelm Pieck
+is-pinned-card: true
+tags: kpd_advisor
+card-image: img/kpd_2.jpg
+view-if: pieck_advisor = 1
+new-page: true
+
+= Wilhelm Pieck
+
+A carpenter by trade and a veteran of the party's early years, Pieck is a skilled organizer and an experienced hand at keeping the apparatus together.
+
+- @organize
+- @mediate_
+- @budget
+- @root: Return to main
+
+@organize
+title: Organize the Districts
+subtitle: Strengthen the party apparatus.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; cells += 5; party_members += 6; repression -= 2
+
+Pieck reorganizes weak districts and keeps the membership lists in order.
+
+@mediate_
+title: Mediate Between Factions
+subtitle: Find a compromise that holds the party together.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; ultraleft_dissent -= 3; left_kpd_dissent -= 2; mittel_dissent -= 3; right_kpd_dissent -= 3
+
+Pieck's quiet patience soothes the factions, at least for a time.
+
+@budget
+title: Manage the Finances
+subtitle: Make the party's money go further.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; resources += 2
+
+Pieck cuts waste and finds money where we had not looked.

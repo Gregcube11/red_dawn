@@ -9,6 +9,10 @@ if (Q.inflation) {
     Q.inflation_2 = Q.inflation.toFixed(1);
 }
 Q.economic_growth_2 = '0';
+Q.comintern_2 = Math.round(Q.comintern); Q.united_front_2 = Math.round(Q.united_front);
+Q.spd_relation_2 = Math.round(Q.spd_relation); Q.union_influence_2 = Math.round(Q.union_influence);
+Q.cells_2 = Math.round(Q.cells); Q.repression_2 = Math.round(Q.repression);
+Q.resistance_2 = Math.round(Q.resistance); Q.mood_2 = Math.round(Q.revolutionary_mood);
 if (Q.economic_growth) {
     Q.economic_growth_2 = Q.economic_growth.toFixed(1);
 }
@@ -20,12 +24,23 @@ if (Q.economic_growth) {
 
 Resources available: [+ resources +]
 
-[? if player_party == "KPD" : KPD position: opposition ?][? if player_party != "KPD" : SPD position: ?][? if spd_toleration : toleration ?][? if spd_in_government : in government - ?][? if spd_toleration == 0 and spd_in_government == 0 and spd_caretaker == 0 : opposition ?][? if spd_caretaker : caretaker government ?]
-[? if in_weimar_coalition and spd_in_government: Weimar Coalition ?][? if in_grand_coalition and spd_in_government: Grand Coalition ?][? if in_popular_front and spd_in_government: Popular Front ?][? if in_left_front and spd_in_government: Left Front ?][? if in_spd_majority and spd_in_government: SPD majority ?][? if in_minority_government and spd_in_government: minority government ?][? if in_emergency_government and spd_in_government: emergency government ?]
+Party position: opposition. Members: about [+ party_members +],000.
 
-[? if spd_in_government and not in_spd_majority and not in_left_front : Coalition dissent: [+ coalition_dissent : coalition_dissent +] ?]
+Comintern confidence: [+ comintern_2 +]/100
 
-[? if spd_in_government and (in_left_front or in_popular_front): KPD coalition dissent: [+ kpd_coalition_dissent : coalition_dissent +] ?]
+United front with SPD workers: [+ united_front_2 +]/100
+
+Relations with the SPD leadership: [+ spd_relation_2 +]/100
+
+Trade union influence: [+ union_influence_2 +]/100
+
+Factory cells: [+ cells_2 +]/100
+
+State repression: [+ repression_2 +]/100
+
+Anti-fascist preparedness: [+ resistance_2 +]
+
+Revolutionary mood: [+ mood_2 +]/100
 
 Internal dissent: [+ dissent_percent : dissent +]
 
@@ -56,15 +71,13 @@ Reichstag composition:
 # 1928: 9, 1930: 10
 Others: [+ other_r +]%
 
-[? if spd_in_government = 1 : Budget: [+ budget +] ?]
-
 Next election: [+ next_election_month : month +] [+ next_election_year +]
 
 = Economics
 
 Inflation: [+ inflation_2 +]%
 
-[? if black_thursday_seen = 1 : Unemployment: [+ unemployed_2 +]% ?]
+Unemployment (approximate): [+ unemployed_2 +]%
 
 Economic growth: [+ economic_growth_2 +]%
 

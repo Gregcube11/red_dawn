@@ -1,0 +1,36 @@
+title: Rote Fahne and the Worker Press
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: kpd_press_timer <= 0
+on-arrival: month_actions += 1; kpd_press_timer = 4
+card-image: img/vorwarts_2.jpg
+
+The Rote Fahne is our daily voice, and the many smaller papers, leaflets and wall newspapers carry our message to districts the daily cannot reach.
+
+What should the press emphasize?
+
+- @bread: Everyday grievances: wages, rents, unemployment.
+- @fascism: The danger of reaction and fascism.
+- @soviet: The Soviet Union, and the example it sets.
+- @unity: Working-class unity across party lines.
+
+@bread
+on-arrival: workers_kpd += 2*(1-dissent); unemployed_kpd += 2*(1-dissent); repression += 1
+
+Our papers fill with the wages and rents of the districts. Readers see their own lives in the pages.
+
+@fascism
+on-arrival: workers_kpd += 1; new_middle_kpd += 1; workers_nsdap -= 1; repression += 2
+
+We devote the front pages to exposing the Nazi and nationalist networks, and the people who fund them.
+
+@soviet
+on-arrival: workers_kpd += 1; comintern += 4; new_middle_kpd -= 1; repression += 2
+
+We publish reports from the Soviet Union. Moscow is pleased, but some find the pages one-sided.
+
+@unity
+on-arrival: united_front += 3; spd_relation += 1; workers_kpd += 1; comintern -= 1
+
+We write for all workers, and several Social Democratic locals begin to read us.

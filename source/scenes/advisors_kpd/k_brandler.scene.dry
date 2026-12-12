@@ -1,0 +1,42 @@
+title: Heinrich Brandler
+is-pinned-card: true
+tags: kpd_advisor
+card-image: img/Mann_der_Arbeit.jpg
+view-if: brandler_advisor = 1 and year <= 1928
+new-page: true
+
+= Heinrich Brandler
+
+A former bricklayer and the party chairman until the failure of October 1923, Brandler (with the theorist August Thalheimer) represents the party's right wing, stressing patient work in the trade unions and cooperation with the Social Democrats.
+
+- @union_work
+- @analysis
+- @conciliate
+- @root: Return to main
+
+@union_work
+title: Work in the Unions
+subtitle: Patient work in the existing unions.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; union_influence += 6; workers_kpd += 1; right_kpd_strength += 4; comintern -= 2
+
+Brandler's methods are slow, but our influence in the unions grows.
+
+@analysis
+title: Analysis of Capitalism
+subtitle: Thalheimer's theory of stabilization.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; right_kpd_strength += 3; mittel_strength += 2; new_middle_kpd += 1; ultraleft_dissent += 3
+
+Thalheimer argues that capitalism has stabilized, and that the party must prepare for a long period of defense.
+
+@conciliate
+title: Seek Understanding with the SPD
+subtitle: Cooperate on concrete demands.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; spd_relation += 6; united_front += 5; comintern -= 3
+
+Brandler's discreet contacts with Social Democratic union officials produce results, and Moscow grumbles.

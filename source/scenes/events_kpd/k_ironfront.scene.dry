@@ -1,0 +1,32 @@
+title: The Iron Front
+subtitle: The Social Democrats mobilize
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 95
+max-visits: 1
+face-image: img/iron_front_rally.jpg
+
+= The Iron Front, December 1931
+
+In October, the Nazis, the Nationalists and the Stahlhelm met in Bad Harzburg to form a "national opposition". Now the Social Democrats, the Reichsbanner and the free trade unions have formed the Iron Front, a mass organization to defend the Republic, with three arrows as its symbol.
+
+Many of its members are workers who might otherwise be ours. The party line calls it a social-fascist maneuver. Many of our own members would like to join them.
+
+- @offer: Propose a joint struggle against the Nazis.
+- @denounce: Denounce the Iron Front as a fraud.
+- @infiltrate: Encourage party members to join the Iron Front and win it from within.
+
+@offer
+on-arrival: united_front += 10; spd_relation += 4; resistance += 3; comintern -= 6; mittel_strength += 4
+
+We offer the Iron Front a joint struggle against the Nazis. Its leaders refuse, but in many local branches, workers talk about joint action.
+
+@denounce
+on-arrival: comintern += 5; united_front -= 6; spd_relation -= 4; resistance -= 1; ultraleft_strength += 3
+
+We denounce the Iron Front, and Social Democratic workers close their ears even more firmly.
+
+@infiltrate
+on-arrival: united_front += 4; union_influence += 2; resistance += 2; comintern -= 2; repression += 2
+
+Some members take up positions in the Iron Front, and learn how it works.

@@ -1,0 +1,26 @@
+title: The Princes' Expropriation
+subtitle: The workers' parties find a common cause
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 27
+max-visits: 1
+face-image: img/poster_3.jpg
+
+= The Princes' Expropriation, 1926
+
+The former ruling houses of the German states are suing for the return of their property, and demanding vast compensation. Public outrage is widespread. The KPD has called for a popular petition to expropriate the princes without compensation, and surprisingly, the SPD has joined in.
+
+For once, our members and Social Democrats are on the same posters.
+
+- @together: Run the campaign jointly with the SPD and the unions.
+- @alone: Run our own campaign, as the real fighters against the princes.
+
+@together
+on-arrival: united_front += 12; spd_relation += 8; workers_kpd += 3; workers_spd += 2; new_middle_kpd += 2; comintern -= 3
+
+Over 12 million people sign the petition, and nearly 14.5 million vote for expropriation in the referendum in June. It is not enough to pass, since half of all registered voters were needed, but it is the closest the workers' movement has been to unity since the revolution.
+
+@alone
+on-arrival: united_front += 3; spd_relation -= 3; workers_kpd += 2; comintern += 3
+
+We run our own campaign, but we get roughly the same results. The referendum fails to reach a majority.

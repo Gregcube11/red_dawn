@@ -1,0 +1,32 @@
+title: The Red Referendum
+subtitle: Moscow orders us to vote with the Nazis
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 91
+max-visits: 1
+face-image: img/braun.jpg
+
+= The Prussian Referendum, August 1931
+
+The Nazis, the Stahlhelm and the Nationalists have launched a referendum to dissolve the Prussian Landtag, the last stronghold of the Social Democratic and Center governments under Otto Braun. If it succeeds, the Prussian government will fall and with it the police that has been restraining the SA.
+
+Moscow has ordered the party to support it. Stalin's view is that the Prussian government is a "social fascist" government, and its fall would hurt the SPD. Many in our party, and many of our voters, are uneasy.
+
+- @join: Join the referendum, as the Comintern has ordered.
+- @refuse: Refuse to participate.
+- @own: Run our own "Red" referendum campaign, with our own slogans.
+
+@join
+on-arrival: comintern += 8; united_front -= 10; spd_relation -= 8; workers_kpd -= 1; workers_nsdap += 2; new_middle_nsdap += 1; resistance -= 2; right_kpd_dissent += 4; mittel_dissent += 4
+
+We take part, and the campaign is called the "Red Referendum". It fails, with fewer than 37% of voters taking part, but the Nazis and the Communists have marched together, and Social Democratic workers will not forget it.
+
+@refuse
+on-arrival: comintern -= 14; united_front += 6; spd_relation += 4; mittel_strength += 4; right_kpd_strength += 4; ultraleft_dissent += 6
+
+We refuse to take part. Moscow regards this as insubordination, and demands an explanation.
+
+@own
+on-arrival: comintern += 2; united_front -= 4; workers_kpd += 1; resistance -= 1
+
+We campaign for a "red" dissolution of the Prussian Landtag with our own slogans. It is a distinction few voters understand.

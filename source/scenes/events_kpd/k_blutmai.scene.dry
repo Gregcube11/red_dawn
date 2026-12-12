@@ -1,0 +1,36 @@
+title: Blutmai
+subtitle: May Day, 1929
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 64
+max-visits: 1
+face-image: img/blutmai.jpg
+
+= May Day, 1929
+
+The Social Democratic police chief of Berlin has banned all open-air demonstrations in the city, citing fears of violence. Our party has always marched on May Day. The Prussian government, led by the SPD, has warned that the ban will be enforced.
+
+- @march: March anyway.
+- @cancel: Cancel our demonstration and hold indoor meetings.
+- @negotiate: Seek a negotiated compromise.
+
+@march
+on-arrival: {!
+Q.rfb_banned = 1; Q.rfb_strength = Math.max(0, Q.rfb_strength - 60);
+Q.workers_kpd += 5; Q.unemployed_kpd += 3; Q.workers_spd -= 4; Q.spd_relation -= 12; Q.united_front -= 8;
+Q.repression += 15; Q.revolutionary_mood += 8; Q.comintern += 6; Q.strife += 2;
+!}
+
+The police open fire on demonstrators in Wedding and Neukölln, and barricades go up. Over thirty people are killed, nearly all of them workers and bystanders. The Prussian government bans the RFB. For the workers, the SPD ministers are now the ones who killed their sons. For the SPD, we provoked it.
+
+We call it Blutmai, Bloody May. It will not be forgotten.
+
+@cancel
+on-arrival: workers_kpd -= 1; comintern -= 6; spd_relation += 4; united_front += 3; left_kpd_dissent += 6; ultraleft_dissent += 6
+
+We call off the march and hold meetings in halls. The streets stay quiet, but many of our members are bitter, and some radicals march anyway.
+
+@negotiate
+on-arrival: spd_relation += 2; comintern -= 3; workers_kpd += 1; repression += 4
+
+Our delegates negotiate with the police, but without result. Some marches go ahead, and there are clashes and some deaths, though fewer than there might have been.

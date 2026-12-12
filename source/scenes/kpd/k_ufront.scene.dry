@@ -1,0 +1,35 @@
+title: The United Front
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: kpd_ufront_timer <= 0
+on-arrival: month_actions += 1; kpd_ufront_timer = 5
+card-image: img/generalstrike.jpg
+
+The question that will decide the fate of the German working class: should we seek unity with the Social Democrats, or fight them as the left wing of the bourgeoisie?
+
+- @above: Offer concrete joint action to the SPD leadership.
+- @below: Appeal to SPD workers directly, over the heads of their leaders.
+- @denounce: Denounce the SPD leaders as "social fascists".
+- @later: Leave this question for now.
+
+@above
+view-if: social_fascism = 0
+on-arrival: spd_relation += 8; united_front += 4; comintern -= 2; right_kpd_strength += 2; ultraleft_dissent += 3
+
+Our letter proposes joint action against the capitalist offensive. The SPD's executive hesitates and sends a polite refusal, but their members read it in the papers.
+
+@below
+on-arrival: united_front += 6; workers_kpd += 2; workers_spd -= 1; spd_relation -= 1; comintern += 1
+
+We appeal to SPD workers at the factory gates. Many respond, and the Social Democratic leadership calls it a maneuver.
+
+@denounce
+view-if: social_fascism = 1
+on-arrival: spd_relation -= 6; united_front -= 6; workers_kpd += 1; workers_spd -= 1; comintern += 6; ultraleft_strength += 3
+
+Our speakers call the SPD leaders "social fascists", the twin of the Nazis. Moscow applauds. Social Democratic workers, many of whom have been beaten by the SA, find it hard to listen.
+
+@later
+
+We let the question rest, for now.

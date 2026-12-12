@@ -1,0 +1,32 @@
+title: The Dawes Plan and the Red Front
+subtitle: The stabilization takes shape
+new-page: true
+tags: kpd_event
+view-if: date_idx >= 6
+max-visits: 1
+face-image: img/redfront.jpg
+
+= The Dawes Plan, summer 1924
+
+The Reichstag votes on the Dawes Plan, which will reschedule German reparations and bring in American loans. The Social Democrats have decided to abstain or vote in favor, the Nationalists are split, and our own deputies are expected to vote against.
+
+At the same time, the party has decided to found the Rotfrontkämpferbund, to match the paramilitary leagues of the Right and the Social Democrats' newly founded Reichsbanner.
+
+- @oppose: Oppose the plan as the enslavement of German workers.
+- @expose: Oppose it, but focus on the economic burdens for the workers.
+- @rfb: Found the RFB, and march in uniform.
+
+@oppose
+on-arrival: workers_kpd += 3; new_middle_kpd -= 1; old_middle_nsdap += 1; comintern += 3; repression += 2
+
+We denounce the plan as a "second Versailles". It is a popular slogan, although we are not alone in using it.
+
+@expose
+on-arrival: workers_kpd += 3; unemployed_kpd += 2; comintern += 1
+
+We argue that the plan puts its burden on the workers, and says little about those who profited from the inflation.
+
+@rfb
+on-arrival: rfb_founded = 1; rfb_strength += 80; rfb_militancy += 0.05; workers_kpd += 1; repression += 3; strife += 1
+
+The RFB marches for the first time in July, in uniform and in ranks. Its members are mostly young and unemployed, and the police begin to compile files.
