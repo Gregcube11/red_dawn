@@ -2,8 +2,8 @@ title: A People's Petition
 new-page: true
 is-card: true
 tags: kpd_opposition
-view-if: kpd_referendum_timer <= 0 and year >= 1925
-on-arrival: month_actions += 1; kpd_referendum_timer = 10
+view-if: k_referendum_timer <= 0 and year >= 1925
+on-arrival: month_actions += 1; k_referendum_timer = 10
 card-image: img/poster_2.jpg
 
 The constitution allows the people to petition for a referendum. A campaign can force a national debate, even if it ends in defeat.
@@ -12,6 +12,7 @@ The constitution allows the people to petition for a referendum. A campaign can 
 - @panzer: Against the building of "Panzerkreuzer A".
 - @debts: Against reparations and the burden on the workers.
 - @skip: Not now.
+- @easy_discard
 
 @princes
 view-if: year >= 1925 and year <= 1927

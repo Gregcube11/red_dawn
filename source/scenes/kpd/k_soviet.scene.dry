@@ -2,8 +2,8 @@ title: Friends of the Soviet Union
 new-page: true
 is-card: true
 tags: kpd_opposition
-view-if: kpd_soviet_timer <= 0
-on-arrival: month_actions += 1; kpd_soviet_timer = 8
+view-if: k_soviet_timer <= 0
+on-arrival: month_actions += 1; k_soviet_timer = 8
 card-image: img/flags.jpg
 
 The Soviet Union is the first workers' state, and the party's authority comes in part from this. We can organize delegations, film screenings and exhibitions.
@@ -11,6 +11,7 @@ The Soviet Union is the first workers' state, and the party's authority comes in
 - @delegation: Send workers' delegations to the Soviet Union.
 - @films: Show Soviet films in the neighborhoods.
 - @critical: Allow some critical discussion of Soviet policy.
+- @easy_discard
 
 @delegation
 on-arrival: comintern += 3; workers_kpd += 1; new_middle_kpd -= 1; repression += 1

@@ -2,8 +2,8 @@ title: The Reichstag Tribune
 new-page: true
 is-card: true
 tags: kpd_opposition
-view-if: kpd_speech_timer <= 0 and kpd_r >= 3
-on-arrival: month_actions += 1; kpd_speech_timer = 4
+view-if: k_speech_timer <= 0 and kpd_r >= 3
+on-arrival: month_actions += 1; k_speech_timer = 4
 card-image: img/reichstag_2.jpg
 
 Our deputies have a platform in the Reichstag. The bourgeois parties do not take them seriously, but the workers read the speeches in the Rote Fahne.
@@ -12,6 +12,7 @@ Our deputies have a platform in the Reichstag. The bourgeois parties do not take
 - @obstruct: Obstruct parliamentary proceedings.
 - @bill: Introduce a bill for workers' relief that we know will fail.
 - @immunity: Use parliamentary immunity to defend comrades.
+- @easy_discard
 
 @expose
 on-arrival: new_middle_kpd += 1; workers_kpd += 1; repression += 1

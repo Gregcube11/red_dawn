@@ -2,8 +2,8 @@ title: Ideological Schooling
 new-page: true
 is-card: true
 tags: kpd_party
-view-if: kpd_theory_timer <= 0
-on-arrival: month_actions += 1; kpd_theory_timer = 6
+view-if: k_theory_timer <= 0
+on-arrival: month_actions += 1; k_theory_timer = 6
 card-image: img/spartakus.jpg
 
 The party's cadres need schooling in Marxism-Leninism, and the political line decides which faction wins.
@@ -11,6 +11,7 @@ The party's cadres need schooling in Marxism-Leninism, and the political line de
 - @bolshevize: Bolshevize the party: iron discipline and Leninist organization.
 - @mass: Orient the party toward mass work and the united front.
 - @study: Run open study circles on Marx, Luxemburg and Lenin.
+- @easy_discard
 
 @bolshevize
 on-arrival: ultraleft_strength += 4; left_kpd_strength += 4; right_kpd_strength -= 3; mittel_strength -= 2; right_kpd_dissent += 5; comintern += 5; united_front -= 2

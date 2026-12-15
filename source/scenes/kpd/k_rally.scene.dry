@@ -2,12 +2,19 @@ title: Mass Demonstration
 new-page: true
 is-card: true
 tags: kpd_party
-view-if: kpd_rally_timer <= 0
-on-arrival: month_actions += 1; kpd_rally_timer = 5
+view-if: k_rally_timer <= 0
+on-arrival: month_actions += 1; k_rally_timer = 5
 card-image: img/kpd_march.jpg
-go-to: rally_go; sa_disrupt if sa_strength > 150 and not sa_banned and year >= 1927
 
 The party can mobilize its members and sympathizers for a large demonstration in the city streets.
+
+- @start_rally: Go ahead with the demonstration.
+- @easy_discard
+
+@start_rally
+go-to: sa_disrupt if sa_strength > 150 and not sa_banned and year >= 1927; rally_go if sa_strength <= 150 or sa_banned or year < 1927
+
+We call out the districts.
 
 @sa_disrupt
 

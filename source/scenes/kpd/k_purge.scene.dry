@@ -2,8 +2,8 @@ title: Discipline and Expulsions
 new-page: true
 is-card: true
 tags: kpd_party
-view-if: kpd_purge_timer <= 0 and (right_kpd_dissent >= 15 or ultraleft_dissent >= 15 or mittel_dissent >= 15)
-on-arrival: month_actions += 1; kpd_purge_timer = 8
+view-if: k_purge_timer <= 0 and (right_kpd_dissent >= 15 or ultraleft_dissent >= 15 or mittel_dissent >= 15)
+on-arrival: month_actions += 1; k_purge_timer = 8
 card-image: img/Mann_der_Arbeit.jpg
 
 The party is divided. Some members call for expulsions, while others warn that a purge will cost us thousands of members.
@@ -12,6 +12,7 @@ The party is divided. Some members call for expulsions, while others warn that a
 - @left: Discipline the ultra-left.
 - @compromise: Seek a compromise between the factions.
 - @leave: Leave things as they are.
+- @easy_discard
 
 @right
 on-arrival: right_kpd_strength -= 8; right_kpd_dissent += 5; ultraleft_strength += 3; left_kpd_strength += 5; comintern += 5; workers_kpd -= 1; united_front -= 3

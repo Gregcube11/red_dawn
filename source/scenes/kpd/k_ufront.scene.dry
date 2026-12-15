@@ -2,8 +2,8 @@ title: The United Front
 new-page: true
 is-card: true
 tags: kpd_party
-view-if: kpd_ufront_timer <= 0
-on-arrival: month_actions += 1; kpd_ufront_timer = 5
+view-if: k_ufront_timer <= 0
+on-arrival: month_actions += 1; k_ufront_timer = 5
 card-image: img/generalstrike.jpg
 
 The question that will decide the fate of the German working class: should we seek unity with the Social Democrats, or fight them as the left wing of the bourgeoisie?
@@ -12,6 +12,7 @@ The question that will decide the fate of the German working class: should we se
 - @below: Appeal to SPD workers directly, over the heads of their leaders.
 - @denounce: Denounce the SPD leaders as "social fascists".
 - @later: Leave this question for now.
+- @easy_discard
 
 @above
 view-if: social_fascism = 0

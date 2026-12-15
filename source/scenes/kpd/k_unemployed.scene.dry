@@ -2,8 +2,8 @@ title: Unemployed Committees
 new-page: true
 is-card: true
 tags: kpd_party
-view-if: kpd_unemployed_timer <= 0 and unemployed >= 6
-on-arrival: month_actions += 1; kpd_unemployed_timer = 4
+view-if: k_unemployed_timer <= 0 and unemployed >= 6
+on-arrival: month_actions += 1; k_unemployed_timer = 4
 card-image: img/Kollwitz_Arbeitslosigkeit.jpg
 
 The unemployed are hungry and angry. The unions, whose members have jobs, often forget them, and our committees are among the few who organize them.
@@ -11,6 +11,7 @@ The unemployed are hungry and angry. The unions, whose members have jobs, often 
 - @committees: Form neighborhood committees to fight evictions.
 - @hunger: Organize hunger marches.
 - @labor_exchange: Organize at the labor exchanges.
+- @easy_discard
 
 @committees
 on-arrival: unemployed_kpd += 4*(1-dissent); workers_kpd += 1; revolutionary_mood += 1

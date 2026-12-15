@@ -18,7 +18,7 @@ The Social Democratic police chief of Berlin has banned all open-air demonstrati
 on-arrival: {!
 Q.rfb_banned = 1; Q.rfb_strength = Math.max(0, Q.rfb_strength - 60);
 Q.workers_kpd += 5; Q.unemployed_kpd += 3; Q.workers_spd -= 4; Q.spd_relation -= 12; Q.united_front -= 8;
-Q.repression += 15; Q.revolutionary_mood += 8; Q.comintern += 6; Q.strife += 2;
+Q.repression += 15; Q.revolutionary_mood += 8; Q.comintern += 6; Q.strife = (Q.strife || 0) + 2;
 !}
 
 The police open fire on demonstrators in Wedding and Neukölln, and barricades go up. Over thirty people are killed, nearly all of them workers and bystanders. The Prussian government bans the RFB. For the workers, the SPD ministers are now the ones who killed their sons. For the SPD, we provoked it.

@@ -2,8 +2,8 @@ title: Fundraising and Moscow's Subsidy
 new-page: true
 is-card: true
 tags: kpd_party
-view-if: kpd_funds_timer <= 0
-on-arrival: month_actions += 1; kpd_funds_timer = 6
+view-if: k_funds_timer <= 0
+on-arrival: month_actions += 1; k_funds_timer = 6
 card-image: img/poster_0.jpg
 
 A modern mass party needs money for press, organizers, and legal aid. We depend on dues and collections, and on the Comintern.
@@ -11,6 +11,7 @@ A modern mass party needs money for press, organizers, and legal aid. We depend 
 - @dues: Collect dues and organize a campaign among members.
 - @moscow: Ask Moscow for support.
 - @fronts: Raise funds through front organizations.
+- @easy_discard
 
 @dues
 on-arrival: resources += 2

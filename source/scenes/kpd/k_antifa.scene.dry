@@ -2,8 +2,8 @@ title: Fight the Fascists
 new-page: true
 is-card: true
 tags: kpd_party
-view-if: kpd_antifa_timer <= 0 and nsdap_normalized >= 0.03
-on-arrival: month_actions += 1; kpd_antifa_timer = 4
+view-if: k_antifa_timer <= 0 and nsdap_normalized >= 0.03
+on-arrival: month_actions += 1; k_antifa_timer = 4
 card-image: img/barricades.jpg
 
 The Nazis are on the march, and our neighborhoods are their targets.
@@ -12,6 +12,7 @@ The Nazis are on the march, and our neighborhoods are their targets.
 - @mass_antifa: Build broad anti-fascist committees with other workers.
 - @expose: Expose Nazi connections to big business.
 - @nazi_voters: Appeal to the "proletarian" Nazi voters with national and social slogans.
+- @easy_discard
 
 @street
 on-arrival: strife += 1; sa_strength -= 15; workers_nsdap -= 1; repression += 4; rfb_strength += 10; resistance += 1; revolutionary_mood += 1

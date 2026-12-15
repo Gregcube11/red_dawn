@@ -2,8 +2,8 @@ title: Factory Cells
 new-page: true
 is-card: true
 tags: kpd_party
-view-if: kpd_cells_timer <= 0
-on-arrival: month_actions += 1; kpd_cells_timer = 5
+view-if: k_cells_timer <= 0
+on-arrival: month_actions += 1; k_cells_timer = 5
 card-image: img/arbeiterbew.jpg
 
 Since the Bolshevization of the party, the factory cell has replaced the neighborhood branch as the basic unit. The cells reach workers where they spend their days, but they are also easy targets for blacklists and dismissals.
@@ -11,6 +11,7 @@ Since the Bolshevization of the party, the factory cell has replaced the neighbo
 - @expand: Expand the factory cells into new plants.
 - @defend: Protect the cells from employers and informers.
 - @shop: Win shop-steward elections.
+- @easy_discard
 
 @expand
 on-arrival: cells += 6; workers_kpd += 2*(1-dissent); repression += 2; comintern += 2

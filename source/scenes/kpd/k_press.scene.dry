@@ -2,8 +2,8 @@ title: Rote Fahne and the Worker Press
 new-page: true
 is-card: true
 tags: kpd_party
-view-if: kpd_press_timer <= 0
-on-arrival: month_actions += 1; kpd_press_timer = 4
+view-if: k_press_timer <= 0
+on-arrival: month_actions += 1; k_press_timer = 4
 card-image: img/vorwarts_2.jpg
 
 The Rote Fahne is our daily voice, and the many smaller papers, leaflets and wall newspapers carry our message to districts the daily cannot reach.
@@ -14,6 +14,7 @@ What should the press emphasize?
 - @fascism: The danger of reaction and fascism.
 - @soviet: The Soviet Union, and the example it sets.
 - @unity: Working-class unity across party lines.
+- @easy_discard
 
 @bread
 on-arrival: workers_kpd += 2*(1-dissent); unemployed_kpd += 2*(1-dissent); repression += 1

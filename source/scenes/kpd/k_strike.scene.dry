@@ -2,8 +2,8 @@ title: Support the Strikes
 new-page: true
 is-card: true
 tags: kpd_opposition
-view-if: kpd_strike_timer <= 0
-on-arrival: month_actions += 1; kpd_strike_timer = 5
+view-if: k_strike_timer <= 0
+on-arrival: month_actions += 1; k_strike_timer = 5
 card-image: img/generalstrike.jpg
 
 Workers in several branches are on the verge of strikes. We can push for action, although strikes are costly and the employers have lockouts and the police on their side.
@@ -11,6 +11,7 @@ Workers in several branches are on the verge of strikes. We can push for action,
 - @support: Support the strikers with strike committees.
 - @escalate: Try to widen the strike.
 - @mediate: Push for a negotiated settlement.
+- @easy_discard
 
 @support
 on-arrival: workers_kpd += 2; union_influence += 2; resources -= 1; repression += 2

@@ -9,11 +9,152 @@
                  month: 'short',
                  day: 'numeric' };
 
+
+  // ===== Effect previews: hover a choice to see what it does =====
+  // BEGIN effect-preview
+  // Class-support changes are damped to ~35% each month by the game (see post_event.scene.dry, DAMP).
+  var VOTE_DAMP = 0.35;
+  var EP_CLASSES = {workers: 'workers', unemployed: 'the unemployed', new_middle: 'the new middle class',
+                    old_middle: 'the old middle class', rural: 'rural voters', catholics: 'Catholics'};
+  var EP_PARTIES = {kpd: 'KPD', spd: 'SPD', z: 'Center', ddp: 'DDP', dvp: 'DVP', dnvp: 'DNVP',
+                    nsdap: 'NSDAP', other: 'minor parties'};
+  var EP_LABELS = {
+    comintern: ['Comintern confidence', 1], united_front: ['United front with SPD workers', 1],
+    spd_relation: ['Relations with SPD leaders', 1], union_influence: ['Trade-union influence', 1],
+    cells: ['Factory cells', 1], repression: ['State repression', -1], resistance: ['Anti-fascist preparedness', 1],
+    revolutionary_mood: ['Revolutionary mood', 0], resources: ['Resources', 1], rfb_strength: ['RFB strength', 0],
+    rfb_militancy: ['RFB militancy', 0], party_members: ['Party members (thousands)', 1],
+    strife: ['Street violence', -1], sa_strength: ['SA strength', -1],
+    ultraleft_strength: ['Ultra-left faction strength', 0], left_kpd_strength: ['Thälmann-left strength', 0],
+    mittel_strength: ['Mittelgruppe strength', 0], right_kpd_strength: ['Right-opposition strength', 0],
+    ultraleft_dissent: ['Ultra-left dissent', -1], left_kpd_dissent: ['Thälmann-left dissent', -1],
+    mittel_dissent: ['Mittelgruppe dissent', -1], right_kpd_dissent: ['Right-opposition dissent', -1],
+    inflation: ['Inflation', 0], unemployed: ['Unemployment', -1]
+  };
+  var EP_FLAGS = {
+    social_fascism: {1: 'Adopts the "social fascism" line', 0: 'Rejects the "social fascism" line'},
+    thalmann_leader: {1: 'Thälmann leads the party', 0: 'Thälmann is removed as leader'},
+    rfb_founded: {1: 'Founds the RFB'}, rfb_banned: {1: 'The RFB is banned'},
+    general_strike_called: {1: 'Calls a general strike'}
+  };
+  var EP_UNSAFE = /\bthis\b|\bwindow\b|\bdocument\b|\bengine\b|\blocalStorage\b/;
+
+  function epFormat(n) {
+    var a = Math.abs(n);
+    var t = (a >= 10 || Math.abs(a - Math.round(a)) < 0.05) ? String(Math.round(a)) : a.toFixed(1);
+    return (n < 0 ? '\u2212' : '+') + t;
+  }
+
+  // returns [{text, kind}] where kind is 'good', 'bad' or 'neutral'
+  function computeEffects(engine, sceneId) {
+    var scene = engine.game.scenes[sceneId];
+    if (!scene || !scene.onArrival || !scene.onArrival.length) { return []; }
+    var Q = engine.state.qualities, copy = {}, k;
+    for (k in Q) { copy[k] = Q[k]; }
+    var st = Object.create(engine.state);
+    st.qualities = copy;
+    var ctx = {};
+    for (var i = 0; i < scene.onArrival.length; i++) {
+      var fn = scene.onArrival[i];
+      if (fn.source && EP_UNSAFE.test(fn.source)) { return []; }
+      try { fn.call(ctx, st, copy); } catch (e) { /* ignore */ }
+    }
+    var out = [];
+    for (k in copy) {
+      var before = Q[k], after = copy[k];
+      if (before === after) { continue; }
+      var m;
+      if (EP_FLAGS[k] && EP_FLAGS[k][after] !== undefined && before !== after) {
+        out.push({text: EP_FLAGS[k][after], kind: 'neutral', w: 5});
+        continue;
+      }
+      if (typeof after !== 'number' || (before !== undefined && typeof before !== 'number')) { continue; }
+      var d = after - (before || 0);
+      if (Math.abs(d) < 0.005) { continue; }
+      if ((m = /^(workers|unemployed|new_middle|old_middle|rural|catholics)_(kpd|spd|z|ddp|dvp|dnvp|nsdap|other)$/.exec(k))) {
+        var dd = d * VOTE_DAMP;
+        if (Math.abs(dd) < 0.05) { continue; }
+        var party = m[2], kind = 'neutral';
+        if (party === 'kpd') { kind = dd > 0 ? 'good' : 'bad'; }
+        else if (party === 'nsdap' || party === 'dnvp') { kind = dd > 0 ? 'bad' : 'good'; }
+        out.push({text: epFormat(dd) + ' ' + EP_PARTIES[party] + ' support among ' + EP_CLASSES[m[1]] + ' (approx.)', kind: kind, w: 2});
+        continue;
+      }
+      var lab = EP_LABELS[k];
+      if (!lab) { continue; }
+      var dir = lab[1], kind2 = 'neutral';
+      if (dir !== 0) { kind2 = (d * dir > 0) ? 'good' : 'bad'; }
+      var val = (k === 'rfb_militancy') ? d * 100 : d;
+      out.push({text: lab[0] + ' ' + epFormat(val), kind: kind2, w: 1});
+    }
+    out.sort(function(a, b) { return b.w - a.w; });
+    return out;
+  }
+  // END effect-preview
+
+  function setupEffectTooltips(dendryUI) {
+    var tip = document.createElement('div');
+    tip.id = 'effect-tooltip';
+    tip.style.display = 'none';
+    document.body.appendChild(tip);
+    var lastChoices = [];
+
+    var orig = dendryUI.displayChoices;
+    dendryUI.displayChoices = function(choices) {
+      lastChoices = choices || [];
+      hide();
+      return orig.apply(this, arguments);
+    };
+
+    function hide() { tip.style.display = 'none'; }
+    function place(ev) {
+      var pad = 16, w = tip.offsetWidth, h = tip.offsetHeight;
+      var x = ev.clientX + pad, y = ev.clientY + pad + 2;
+      if (x + w > window.innerWidth - 8) { x = ev.clientX - w - pad; }
+      if (y + h > window.innerHeight - 8) { y = ev.clientY - h - pad; }
+      tip.style.left = Math.max(4, x) + 'px';
+      tip.style.top = Math.max(4, y) + 'px';
+    }
+    function choiceFor(target) {
+      var a = target.closest ? target.closest('ul.choices a[data-choice]') : null;
+      if (!a) { return null; }
+      return lastChoices[parseInt(a.getAttribute('data-choice'), 10)] || null;
+    }
+    document.addEventListener('mouseover', function(ev) {
+      var choice = choiceFor(ev.target);
+      if (!choice) { return; }
+      var effects;
+      try { effects = computeEffects(dendryUI.dendryEngine, choice.id); } catch (e) { effects = []; }
+      if (!effects.length) { hide(); return; }
+      tip.innerHTML = '';
+      var title = document.createElement('div');
+      title.className = 'ep-title';
+      title.textContent = 'Effects';
+      tip.appendChild(title);
+      effects.slice(0, 10).forEach(function(e) {
+        var row = document.createElement('div');
+        row.className = 'ep-row ep-' + e.kind;
+        row.textContent = e.text;
+        tip.appendChild(row);
+      });
+      tip.style.display = 'block';
+      place(ev);
+    });
+    document.addEventListener('mousemove', function(ev) {
+      if (tip.style.display !== 'none') { place(ev); }
+    });
+    document.addEventListener('mouseout', function(ev) {
+      if (choiceFor(ev.target)) { hide(); }
+    });
+    document.addEventListener('click', hide);
+  }
+
   var main = function(dendryUI) {
     ui = dendryUI;
     game = ui.game;
 
     // Add your custom code here.
+    try { setupEffectTooltips(dendryUI); } catch (err) { console.log('tooltip setup failed', err); }
   };
 
   var TITLE = "Social Democracy: An Alternate History" + '_' + "Autumn Chen";

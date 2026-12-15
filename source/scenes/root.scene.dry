@@ -117,12 +117,12 @@ Q.ebert_dead = 0;
 Q.last_chancellor_change = 0;
 Q.party_members = 120;     // thousands
 // Red Dawn timers (registered after Q.timers is defined)
-Q.kpd_rally_timer = 0; Q.kpd_press_timer = 0; Q.kpd_cells_timer = 0; Q.kpd_unions_timer = 0;
-Q.kpd_unemployed_timer = 0; Q.kpd_rfb_timer = 0; Q.kpd_redaid_timer = 0; Q.kpd_funds_timer = 0;
-Q.kpd_theory_timer = 0; Q.kpd_ufront_timer = 0; Q.kpd_antifa_timer = 0; Q.kpd_moscow_timer = 0;
-Q.kpd_purge_timer = 0; Q.kpd_speech_timer = 0; Q.kpd_referendum_timer = 0; Q.kpd_strike_timer = 0;
-Q.kpd_march_timer = 0; Q.kpd_defense_timer = 0; Q.kpd_soviet_timer = 0; Q.kpd_culture_timer = 0;
-Q.kpd_leadership_timer = 0;
+Q.k_rally_timer = 0; Q.k_press_timer = 0; Q.k_cells_timer = 0; Q.k_unions_timer = 0;
+Q.k_unemployed_timer = 0; Q.k_rfb_timer = 0; Q.k_redaid_timer = 0; Q.k_funds_timer = 0;
+Q.k_theory_timer = 0; Q.k_ufront_timer = 0; Q.k_antifa_timer = 0; Q.k_moscow_timer = 0;
+Q.k_purge_timer = 0; Q.k_speech_timer = 0; Q.k_referendum_timer = 0; Q.k_strike_timer = 0;
+Q.k_march_timer = 0; Q.k_defense_timer = 0; Q.k_soviet_timer = 0; Q.k_culture_timer = 0;
+Q.k_leadership_timer = 0;
 // KPD advisors (none of the old SPD ones)
 Q.thalmann_advisor = 1; Q.pieck_advisor = 1; Q.munzenberg_advisor = 1;
 Q.zetkin_advisor = 1; Q.fischer_advisor = 1; Q.brandler_advisor = 1; Q.neumann_advisor = 0;
@@ -621,7 +621,7 @@ Q.timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
             'high_inflation', 'banking_crisis', 'march_on_berlin',
             'understanding_enemy', 'schleichers_schemes',
             'hindenburg_dismissal'];
-Q.timers = Q.timers.concat(['kpd_rally','kpd_press','kpd_cells','kpd_unions','kpd_unemployed','kpd_rfb','kpd_redaid','kpd_funds','kpd_theory','kpd_ufront','kpd_antifa','kpd_moscow','kpd_purge','kpd_speech','kpd_referendum','kpd_strike','kpd_march','kpd_defense','kpd_soviet','kpd_culture','kpd_leadership']);
+Q.timers = Q.timers.concat(['k_rally','k_press','k_cells','k_unions','k_unemployed','k_rfb','k_redaid','k_funds','k_theory','k_ufront','k_antifa','k_moscow','k_purge','k_speech','k_referendum','k_strike','k_march','k_defense','k_soviet','k_culture','k_leadership']);
 Q.advisor_action_timer = 0;
 // party affairs timers
 Q.confronting_nazis_timer = 0;
@@ -671,7 +671,7 @@ Q.emergency_cuts_timer = 0;
 Q.unemployment_insurance_timer = 0;
 Q.sa_ban_timer = 0;
 Q.sh_ban_timer = 0;
-Q.kpd_ultimatum_timer = 0;
+Q.k_ultimatum_timer = 0;
 Q.march_on_berlin_timer = 0;
 Q.hindenburg_dismissal_timer = 0;
 
